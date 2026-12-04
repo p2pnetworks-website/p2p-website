@@ -605,7 +605,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:640px){.map-pick{flex:1 1 100%}}
 
 /* map: headline count + launching-soon chips */
-.map-count{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:-6px 0 22px;font-size:16px;color:var(--ink)}
+.map-count{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:24px 0 24px;font-size:16px;color:var(--ink)}
 .map-count .mc-live b{font:900 22px/1 var(--display);color:var(--teal)}
 .map-count .mc-soon{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .map-count .mc-soon > b{font-weight:800;color:var(--orange-deep);margin-right:2px}
@@ -630,3 +630,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:640px){.mv-cap{font-size:15.5px;flex-direction:column;gap:4px}.mv-tab{padding:12px 16px;font-size:14px}}
 @media (prefers-reduced-motion: reduce){.mv-fill{transition:none}.mv-cap.in #mvCapT{animation:none}}
 .mv-play[hidden]{display:none}
+
+/* no one-word last lines in intro text */
+.lede,.section-head p,.mv-head p{text-wrap:pretty}
+.section-head h2{text-wrap:balance}
