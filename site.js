@@ -316,23 +316,40 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       zoomTo(fit(b.dataset.region));
     });
   });
-  /* country list */
-  var list = document.getElementById("mapList"), btns = {};
-  keys.slice().sort(function (a, b) { return (C[a].status > C[b].status ? 1 : C[a].status < C[b].status ? -1 : 0) || C[a].name.localeCompare(C[b].name); })
-    .forEach(function (k) {
-      var b = document.createElement("button"); b.type = "button"; b.textContent = C[k].name;
-      if (C[k].status === "upcoming") b.className = "soon";
-      b.addEventListener("click", function () { select(k); });
-      list.appendChild(b); btns[k] = b;
+  /* country picker: a grouped dropdown that stays in sync with the map */
+  var pick = document.getElementById("mapSelect");
+  var REG = { latam: "Latin America", africa: "Africa", asia: "Asia" };
+  var GROUPS = ["Latin America", "Africa", "Asia", "Other", "Coming soon"];
+  var byGroup = {};
+  keys.forEach(function (k) {
+    var g = C[k].status === "upcoming" ? "Coming soon" : (REG[C[k].region] || "Other");
+    (byGroup[g] = byGroup[g] || []).push(k);
+  });
+  var ph = document.createElement("option"); ph.value = ""; ph.textContent = "Choose a country"; ph.disabled = true; pick.appendChild(ph);
+  GROUPS.forEach(function (g) {
+    if (!byGroup[g]) return;
+    var og = document.createElement("optgroup"); og.label = g;
+    byGroup[g].sort(function (a, b) { return C[a].name.localeCompare(C[b].name); }).forEach(function (k) {
+      var o = document.createElement("option"); o.value = k; o.textContent = C[k].name; og.appendChild(o);
     });
+    pick.appendChild(og);
+  });
+  function setTab(region) {
+    [].forEach.call(tabs, function (x) { x.setAttribute("aria-pressed", x.dataset.region === region ? "true" : "false"); });
+  }
+  pick.addEventListener("change", function () {
+    var k = pick.value; if (!k) return;
+    var region = REG[C[k].region] ? C[k].region : "world";
+    setTab(region); zoomTo(fit(region)); select(k);
+  });
   var card = document.getElementById("mapCard");
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function select(k) {
     sel = k; var c = C[k], soon = c.status === "upcoming";
     keys.forEach(function (x) {
       shapes[x].classList.toggle("sel", x === k); dots[x].classList.toggle("sel", x === k);
-      btns[x].setAttribute("aria-pressed", x === k ? "true" : "false");
     });
+    pick.value = k;
     var s = view[2] / data.W;
     keys.forEach(function (x) { dots[x].setAttribute("r", (x === k ? 4.2 : 3) * s); });
     ring.setAttribute("cx", c.c[0]); ring.setAttribute("cy", c.c[1]); ring.setAttribute("r", 4.2 * s); ring.setAttribute("stroke-width", 1.4 * s);
