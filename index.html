@@ -61,7 +61,7 @@
       <div class="section-head">
         <div class="eyebrow">Where we train</div>
         <h2>From one classroom in El Salvador <i>to four continents.</i></h2>
-        <p class="lede">Tap a country to see what P2P is doing there and what the spiritual need looks like.</p>
+        <p class="lede">Choose a country to see what P2P is doing there and what the spiritual need looks like.</p>
       </div>
     </div>
     <div class="map-shell">
@@ -73,13 +73,16 @@
             <button type="button" class="map-tab" data-region="africa" aria-pressed="false">Africa</button>
             <button type="button" class="map-tab" data-region="asia" aria-pressed="false">Asia</button>
           </div>
-          <div class="map-legend"><span><i class="lg-on"></i>Training pastors</span><span><i class="lg-soon"></i>Coming soon</span></div>
+          <div class="map-pick">
+            <label class="sr" for="mapSelect">Choose a country</label>
+            <select id="mapSelect" aria-describedby="mapHint"></select>
+          </div>
         </div>
         <div class="map-frame" id="mapFrame">
           <svg id="p2pMap" role="img" aria-label="World map of countries where P2P trains pastors"></svg>
           <div class="map-tip" id="mapTip" hidden></div>
         </div>
-        <div class="map-list" id="mapList" role="group" aria-label="Choose a country"></div>
+        <div class="map-under"><span class="map-hint" id="mapHint">Tap a country on the map, or choose one from the list.</span><div class="map-legend"><span><i class="lg-on"></i>Training pastors</span><span><i class="lg-soon"></i>Coming soon</span></div></div>
       </div>
       <aside class="map-card" id="mapCard" aria-live="polite"></aside>
     </div>
