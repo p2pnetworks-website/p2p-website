@@ -64,6 +64,7 @@
         <p class="lede">Choose a country to see what P2P is doing there and what the spiritual need looks like.</p>
       </div>
     </div>
+    <div class="map-count" id="mapCount"></div>
     <div class="map-shell">
       <div class="map-main">
         <div class="map-bar">
@@ -122,24 +123,23 @@
       <div class="mv-head">
         <div class="eyebrow">How multiplication works</div>
         <h3>Addition. Multiplication. <i>Movement.</i></h3>
-        <p>Same five years, three ways to train pastors. Choose a model and press play to watch it grow.</p>
+        <p>Same five years, three ways to train pastors. Watch how each one grows.</p>
       </div>
       <div class="mv-tabs" role="tablist" aria-label="Training model">
-        <button type="button" role="tab" class="mv-tab" data-mode="add" aria-selected="true">Addition</button>
-        <button type="button" role="tab" class="mv-tab" data-mode="mult" aria-selected="false">Multiplication</button>
-        <button type="button" role="tab" class="mv-tab" data-mode="move" aria-selected="false">Movement</button>
+        <button type="button" role="tab" class="mv-tab" data-mode="add" aria-selected="true"><span>Addition</span><i class="mv-fill" aria-hidden="true"></i></button>
+        <button type="button" role="tab" class="mv-tab" data-mode="mult" aria-selected="false"><span>Multiplication</span><i class="mv-fill" aria-hidden="true"></i></button>
+        <button type="button" role="tab" class="mv-tab" data-mode="move" aria-selected="false"><span>Movement</span><i class="mv-fill" aria-hidden="true"></i></button>
       </div>
       <div class="mv-body">
         <div class="mv-stage">
-          <svg id="mvSvg" viewBox="0 0 800 470" role="img" aria-labelledby="mvTitle mvDesc"></svg>
+          <svg id="mvSvg" viewBox="0 0 800 470" role="img" aria-labelledby="mvTitle mvCap"></svg>
+          <p class="mv-cap" id="mvCap" aria-live="polite"><span class="mv-cap-y" id="mvCapY">Year 1</span><span id="mvCapT"></span></p>
           <div class="mv-legend" aria-hidden="true"><span><i class="lg-hub"></i>Instructor or leader</span><span><i class="lg-co"></i>One cohort of about 12 pastors</span><span class="lg-f"><i class="lg-fz"></i>Encouraged to train others, but not equipped</span><span class="lg-t"><i class="lg-tr"></i>Cohort that sent out new trainers</span></div>
         </div>
         <div class="mv-panel">
-          <h4 id="mvTitle">Addition</h4>
-          <p id="mvDesc"></p>
-          <div class="mv-controls">
-            <button type="button" class="mv-play" id="mvPlay" aria-label="Play five years"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path id="mvPlayIco" d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
-            <label class="mv-year" for="mvYear"><span>Year <b id="mvYearOut">1</b> of 5</span><input id="mvYear" type="range" min="1" max="5" step="1" value="1"></label>
+          <div class="mv-top">
+            <h4 id="mvTitle">Addition</h4>
+            <button type="button" class="mv-play" id="mvPlay" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path id="mvPlayIco" d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
           </div>
           <dl class="mv-stats">
             <div><dt>Pastors trained</dt><dd id="mvCount">12</dd></div>
@@ -150,10 +150,14 @@
             <div class="mv-bar" data-m="mult"><span>Multiplication</span><i><b></b></i><em></em></div>
             <div class="mv-bar" data-m="move"><span>Movement</span><i><b></b></i><em></em></div>
           </div>
+          <div class="mv-end" id="mvEnd" hidden>
+            <a class="btn btn-orange" href="donate.html">Help spark a movement →</a>
+            <button type="button" class="mv-replay" id="mvReplay">↻ Watch again</button>
+          </div>
         </div>
       </div>
       <p class="mv-faq">Why does this work where traditional training can't? <a href="faq.html#model-3">Read common questions →</a></p>
-      <p class="mv-note">Illustration only. Numbers show how each model grows, not P2P program figures. A movement starts slower, then outgrows everything else, and keeps going after the first trainer steps back.</p>
+      <p class="mv-note">Illustration only: shows how each model grows, not P2P program figures.</p>
     </div>
     <div class="multiply on-dark">
       <div>

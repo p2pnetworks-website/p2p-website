@@ -337,11 +337,31 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   function setTab(region) {
     [].forEach.call(tabs, function (x) { x.setAttribute("aria-pressed", x.dataset.region === region ? "true" : "false"); });
   }
-  pick.addEventListener("change", function () {
-    var k = pick.value; if (!k) return;
+  function choose(k) {
     var region = REG[C[k].region] ? C[k].region : "world";
     setTab(region); zoomTo(fit(region)); select(k);
-  });
+  }
+  pick.addEventListener("change", function () { if (pick.value) choose(pick.value); });
+  /* headline count + "launching soon" chips, built from the map data */
+  var countEl = document.getElementById("mapCount");
+  if (countEl) {
+    var live = keys.filter(function (k) { return C[k].status !== "upcoming"; }).length;
+    var SOON_ORDER = ["EG", "AM"];
+    var soonKeys = keys.filter(function (k) { return C[k].status === "upcoming"; }).sort(function (a, b) {
+      var ia = SOON_ORDER.indexOf(a), ib = SOON_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || C[a].name.localeCompare(C[b].name);
+    });
+    var html = '<span class="mc-live"><b>' + live + ' countries</b> with active training</span>';
+    if (soonKeys.length) {
+      html += '<span class="mc-soon"><b>Launching soon:</b>';
+      soonKeys.forEach(function (k) { html += '<button type="button" class="mc-chip" data-k="' + k + '">' + C[k].name.replace(/ \(.*\)/, "") + "</button>"; });
+      html += "</span>";
+    }
+    countEl.innerHTML = html;
+    [].forEach.call(countEl.querySelectorAll(".mc-chip"), function (b) {
+      b.addEventListener("click", function () { choose(b.getAttribute("data-k")); document.getElementById("mapFrame").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    });
+  }
   var card = document.getElementById("mapCard");
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function select(k) {
@@ -482,53 +502,111 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     }
   }
 
-  var mode = "add", year = 1, timer = null;
-  var range = document.getElementById("mvYear"), playBtn = document.getElementById("mvPlay"), ico = document.getElementById("mvPlayIco");
+  /* Story mode: plays Addition -> Multiplication -> Movement with a caption each year.
+     Captions are keyed by year; a caption stays up until the next one. {n} = pastors trained that year. */
+  var CAPS = {
+    add:  { 1: "One instructor teaches one cohort of 12 pastors.", 3: "One cohort at a time. No one is training others.", 5: "5 years: {n} pastors. When the instructor stops, it stops." },
+    mult: { 1: "One field leader runs four cohorts at once.", 3: "Pastors are told to train others, but not equipped (dotted circles).", 5: "5 years: {n} pastors, all through one leader." },
+    move: { 1: "P2P trains one cohort to train pastors. A slower start.", 2: "They're equipped and sent. Three new cohorts begin.", 3: "Trainers training trainers. New cohorts start on their own.", 4: "The movement takes on a life of its own.", 5: "5 years: {n} pastors, and still growing without us." }
+  };
+  var ORDER = ["add", "mult", "move"];
+  var STEP = { add: 1100, mult: 1100, move: 1900 };   /* ms per year */
+  var HOLD = { add: 1600, mult: 1600, move: 2600 };   /* pause on year 5 before moving on */
+  var mode = "add", year = 1, timer = null, playing = false, ended = false, inView = false, started = false;
+  var playBtn = document.getElementById("mvPlay"), ico = document.getElementById("mvPlayIco");
+  var capY = document.getElementById("mvCapY"), capT = document.getElementById("mvCapT"), cap = document.getElementById("mvCap");
+  var endBox = document.getElementById("mvEnd"), tabs = document.querySelectorAll(".mv-tab");
   function fmt(n) { return n.toLocaleString("en-US"); }
+  function caption() {
+    if (ended) {
+      capY.textContent = "Same five years";
+      capT.textContent = "Addition " + fmt(MODES.add.count(YEARS)) + " · Multiplication " + fmt(MODES.mult.count(YEARS)) + " · Movement " + fmt(MODES.move.count(YEARS)) + ". P2P exists to spark movements.";
+      return;
+    }
+    var c = CAPS[mode], y = year; while (y > 1 && !c[y]) y--;
+    var txt = c[y].replace("{n}", fmt(MODES[mode].count(year)));
+    if (capT.textContent !== txt) { cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); }
+    capY.textContent = "Year " + year; capT.textContent = txt;
+  }
+  function progress() {
+    var mi = ORDER.indexOf(mode);
+    [].forEach.call(tabs, function (t, i) {
+      var p = ended || i < mi ? 1 : i > mi ? 0 : year / YEARS;
+      t.querySelector(".mv-fill").style.transform = "scaleX(" + p + ")";
+      t.setAttribute("aria-selected", i === mi && !ended ? "true" : "false");
+      t.classList.toggle("done", p === 1);
+    });
+  }
   function render() {
     [].forEach.call(svg.querySelectorAll("[data-y]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-y") <= year); });
     var m = MODES[mode];
-    document.getElementById("mvTitle").textContent = m.title;
-    document.getElementById("mvDesc").textContent = m.desc;
-    document.getElementById("mvYearOut").textContent = year;
+    document.getElementById("mvTitle").textContent = ended ? "Five years, side by side" : m.title;
     document.getElementById("mvCount").textContent = fmt(m.count(year));
     document.getElementById("mvWho").textContent = m.who(year);
-    range.value = year;
     var max = Math.max(MODES.add.count(year), MODES.mult.count(year), MODES.move.count(year));
     [].forEach.call(document.querySelectorAll(".mv-bar"), function (b) {
       var v = MODES[b.getAttribute("data-m")].count(year);
       b.querySelector("b").style.width = (v / max * 100) + "%";
       b.querySelector("em").textContent = fmt(v);
-      b.classList.toggle("cur", b.getAttribute("data-m") === mode);
+      b.classList.toggle("cur", ended ? b.getAttribute("data-m") === "move" : b.getAttribute("data-m") === mode);
     });
+    caption(); progress();
+    endBox.hidden = !ended; playBtn.hidden = ended;
   }
-  function stop() { clearInterval(timer); timer = null; ico.setAttribute("d", "M7 4l13 8-13 8z"); playBtn.setAttribute("aria-label", "Play five years"); }
-  function play() {
-    if (timer) { stop(); return; }
-    if (year >= YEARS) { year = 1; render(); }
-    ico.setAttribute("d", "M6 4h4v16H6zM14 4h4v16h-4z"); playBtn.setAttribute("aria-label", "Pause");
-    timer = setInterval(function () { if (year >= YEARS) { stop(); return; } year++; render(); }, reduce ? 300 : 1100);
+  function setIcon() {
+    var paused = !playing || ended;
+    ico.setAttribute("d", paused ? "M7 4l13 8-13 8z" : "M6 4h4v16H6zM14 4h4v16h-4z");
+    playBtn.setAttribute("aria-label", ended ? "Watch again" : paused ? "Play" : "Pause");
   }
-  function setMode(m) {
-    stop(); mode = m;
-    [].forEach.call(document.querySelectorAll(".mv-tab"), function (t) { t.setAttribute("aria-selected", t.getAttribute("data-mode") === m ? "true" : "false"); });
-    draw(m); year = 1;
-    var lg = document.querySelector(".mv-legend");
-    if (lg) lg.setAttribute("data-mode", m);
-    requestAnimationFrame(function () { render(); if (!reduce) setTimeout(play, 350); else { year = YEARS; render(); } });
+  function show(m) {
+    mode = m; year = 1; ended = false;
+    var lg = document.querySelector(".mv-legend"); if (lg) lg.setAttribute("data-mode", m);
+    draw(m); render();
   }
-  [].forEach.call(document.querySelectorAll(".mv-tab"), function (t) { t.addEventListener("click", function () { setMode(t.getAttribute("data-mode")); }); });
-  document.querySelector(".mv-tabs").addEventListener("keydown", function (e) {
-    var keys = ["add", "mult", "move"], i = keys.indexOf(mode);
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var n = keys[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3]; setMode(n); document.querySelector('.mv-tab[data-mode="' + n + '"]').focus(); e.preventDefault(); }
+  function tick() {
+    clearTimeout(timer);
+    if (!playing) return;
+    if (year < YEARS) {
+      timer = setTimeout(function () { year++; render(); tick(); }, STEP[mode]);
+    } else {
+      timer = setTimeout(function () {
+        var i = ORDER.indexOf(mode);
+        if (i < ORDER.length - 1) { show(ORDER[i + 1]); tick(); }
+        else { ended = true; playing = false; render(); setIcon(); }
+      }, HOLD[mode]);
+    }
+  }
+  function play() { if (ended) { show("add"); } playing = true; setIcon(); tick(); }
+  function pause() { playing = false; clearTimeout(timer); setIcon(); }
+  playBtn.addEventListener("click", function () { if (playing) { pause(); started = true; } else { started = true; play(); } });
+  document.getElementById("mvReplay").addEventListener("click", function () { show("add"); started = true; play(); });
+  [].forEach.call(tabs, function (t) {
+    t.addEventListener("click", function () {
+      started = true; show(t.getAttribute("data-mode"));
+      if (reduce) { year = YEARS; render(); } else play();
+    });
   });
-  playBtn.addEventListener("click", play);
-  range.addEventListener("input", function () { stop(); year = +range.value; render(); });
-  document.querySelector(".mv-legend").setAttribute("data-mode", mode);
-  draw(mode); render();
-  /* play Addition once the first time the illustration scrolls into view */
-  if ("IntersectionObserver" in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.45 });
+  document.querySelector(".mv-tabs").addEventListener("keydown", function (e) {
+    var i = ORDER.indexOf(mode);
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      var n = ORDER[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3];
+      document.querySelector('.mv-tab[data-mode="' + n + '"]').click();
+      document.querySelector('.mv-tab[data-mode="' + n + '"]').focus(); e.preventDefault();
+    }
+  });
+  show("add");
+  if (reduce || !("IntersectionObserver" in window)) {
+    /* no autoplay: show each model's finished picture; tabs switch between them */
+    year = YEARS; render(); setIcon();
+  } else {
+    setIcon();
+    /* start when it scrolls into view; pause while it's off screen so no one misses the ending */
+    var io = new IntersectionObserver(function (es) {
+      inView = es[0].isIntersecting;
+      if (inView && !started) { started = true; play(); }
+      else if (!inView && playing) { pause(); started = true; svg.dataset.resume = "1"; }
+      else if (inView && svg.dataset.resume) { delete svg.dataset.resume; play(); }
+    }, { threshold: 0.45 });
     io.observe(svg);
   }
 })();
