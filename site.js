@@ -1,0 +1,541 @@
+/* ================= SITE SETTINGS: edit these ================= */
+/* General giving link (Tithe.ly). Used by every "Give" button outside the Christmas campaign. */
+var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab546d11&locationId=87f72361-3151-468e-bdd4-c25bbc86a2bc&fundId=8c6e1f40-35fa-4193-9dde-ef34cabafb3c";
+/* Christmas / Shepherd's Gift giving link. Used by match buttons until the match ends. Leave "" to use the general link. */
+var P2P_CHRISTMAS_GIVE_URL = "";
+/* Christmas match: banner and match buttons switch off after this date. */
+var P2P_MATCH_ENDS = new Date("2026-12-31T23:59:59-06:00");
+/* Partner and instructor forms email here (via FormSubmit; the first submission sends a one-time confirm email to this address). */
+var P2P_FORM_EMAIL = "tad@p2pnetworks.org";
+/* Mailchimp: paste the form action URL from Audience > Signup forms > Embedded form,
+   e.g. "https://p2pnetworks.us21.list-manage.com/subscribe/post?u=XXXX&id=YYYY". */
+var P2P_MAILCHIMP_URL = "";
+/* Optional Mailchimp tag IDs per checkbox, so automations can start from a tag, e.g. { "Prayer needs": "12345" }. */
+var P2P_MAILCHIMP_TAGS = {};
+/* ============================================================= */
+var P2P_LIVE = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
+function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTMAS_GIVE_URL) ? P2P_CHRISTMAS_GIVE_URL : P2P_GIVE_URL; }
+
+(function () {
+  /* ---------- Shepherd's Gift match banner (all pages) ---------- */
+  var hdr = document.getElementById("siteHeader");
+  if (hdr && new Date() <= P2P_MATCH_ENDS && !document.querySelector(".match-bar")) {
+    var bar = document.createElement("div");
+    bar.className = "match-bar";
+    bar.innerHTML = '<div class="wrap"><span class="lbl">The Shepherd\u2019s Gift</span><span>Every Christmas gift is doubled by a $50,000 match.</span><a href="donate.html">Double your gift \u2192</a></div>';
+    hdr.parentNode.insertBefore(bar, hdr);
+  }
+  /* Give buttons in the header and footer open the Ways to Give page; "give online" links use P2P_GIVE_URL */
+  /* Every giving link goes to the general Tithe.ly form; givers pick the fund there.
+     On the live site the form is embedded on the Give page (donate.html#give), so givers stay on p2pnetworks.org.
+     In the claude.ai preview, outside forms can't be embedded, so links open Tithe.ly in a new tab. */
+  var onGivePage = !!document.getElementById("giveEmbed");
+  [].forEach.call(document.querySelectorAll('a[href*="p2pnetworks.org/donate"], a[href="donate.html"]'), function (a) {
+    if (a.closest("#giveEmbed")) { a.href = P2P_GIVE_URL; return; }
+    if (P2P_LIVE) { a.href = onGivePage ? "#give" : "donate.html#give"; a.removeAttribute("target"); a.removeAttribute("rel"); }
+    else { a.href = P2P_GIVE_URL; a.target = "_blank"; a.rel = "noopener"; }
+  });
+  if (onGivePage && P2P_LIVE) {
+    var gf = document.createElement("iframe");
+    gf.src = P2P_GIVE_URL; gf.title = "Give to Pastor to Pastor Training Networks";
+    gf.setAttribute("allow", "payment"); gf.loading = "lazy";
+    var box = document.getElementById("giveEmbed"); box.innerHTML = ""; box.appendChild(gf);
+    var fb = document.createElement("p"); fb.className = "fine";
+    fb.innerHTML = 'Form not showing? <a href="' + P2P_GIVE_URL + '" target="_blank" rel="noopener">Open it in a new tab</a>.';
+    box.parentNode.appendChild(fb);
+  }
+  /* partner page: #church or #teach preselects the matching box */
+  var pre = { "#church": "p-i1", "#teach": "p-i2" }[location.hash];
+  if (pre && document.getElementById(pre)) document.getElementById(pre).checked = true;
+
+  /* ---------- mobile menu ---------- */
+  var header = document.getElementById("siteHeader");
+  var toggle = document.getElementById("menuToggle");
+  if (toggle && header) {
+    toggle.addEventListener("click", function () {
+      var open = header.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* ---------- giving journey ---------- */
+  var chipsEl = document.getElementById("storyChips");
+  if (chipsEl) {
+    var WP = "https://www.p2pnetworks.org/wp-content/uploads/";
+    var DONATE = P2P_LIVE ? "donate.html#give" : p2pChristmasUrl();
+    var stories = [
+      { id: "haiti", name: "Bazner", place: "Haiti", source: "Spring 2026 report", img: "images/haiti-graduates.jpg",
+        head: "Five church planters from one class",
+        body: "After the missions and church planting course, five students from a single Haitian class were sent out to plant churches. Three new churches are already meeting in Colora, Botoncy and Croix Fer, with two more on the way. Coordinator Bazner Dor sent photos of the baptisms.",
+        quote: "The courses transform lives and impact ministries\u2026 Your effort isn\u2019t in vain.", by: "Bazner Dor, P2P coordinator in Haiti",
+        bridge: "One class in Haiti became five church plants. The next class is ready to start." },
+      { id: "edward", name: "Edward", place: "South Sudan", source: "Winter 2025 report", img: "images/classroom.jpg",
+        head: "Days on the road to sit in one classroom",
+        body: "Edward was one of dozens of pastors from Uganda, Sudan and South Sudan who traveled for days to the Kampala cohort, some from refugee camps. One busload overturned on the way; they crawled out and kept coming. Every pastor went home with a backpack of books they could never buy on their own.",
+        quote: "I came with dark glasses on my eyes, but now they are clear.", by: "Edward, Kampala cohort",
+        bridge: "Pastors like Edward are on a waiting list for the next conference in Uganda." },
+      { id: "manuel", name: "Manuel", place: "El Salvador", source: "Spring 2026 report", img: WP + "3-1200x675.png", fallback: "images/cohort.jpg",
+        head: "From a stagnant church to five church plants",
+        body: "Manuel Pacheco was one of five pastors in P2P's very first class in San Salvador. His church was inward and lifeless. He trained his congregation with P2P, and today they run ministries across their community, have planted five churches with more on the way, and Manuel helps launch P2P in other countries.",
+        quote: "", by: "",
+        bridge: "Manuel's story started with one class. The next Manuel is sitting in a cohort today." },
+      { id: "osmund", name: "Osmund", place: "Honduras", source: "Spring 2026 report", img: WP + "P2p-fotos-1-scaled.png", fallback: "images/books.jpg",
+        head: "Three churches among an unreached people",
+        body: "After taking P2P's missions course, Pastor Osmund of Horconcitos trained his own church members. Together they went into the mountains and started three churches among an unreached people group, something no one in his denomination had done in 30 years.",
+        quote: "None of us in our denomination has ever started a church.", by: "Pastor Osmund, Horconcitos",
+        bridge: "One course gave Osmund's church the confidence to go. Your gift sends the next course." },
+      { id: "will", name: "Will", place: "Nicaragua", source: "Spring 2026 report", img: WP + "4-1200x675.png", fallback: "images/teacher.jpg",
+        head: "One program became twelve",
+        body: "Will Aviles asked P2P to start a program in his hometown. In about 18 months he launched 11 more, each with 60 to 70 pastors and leaders, taught by instructors he raised up from the graduates. He now serves as P2P's assistant Latin America coordinator.",
+        quote: "", by: "",
+        bridge: "Leaders like Will turn one program into a regional movement." }
+    ];
+    var gifts = [
+      { id: "g25", amt: "$25", dbl: "$50", label: "Training resources for a pastor",
+        what: "Helps provide training resources for a pastor: the manuals and books that let them learn, then teach others." },
+      { id: "g100", amt: "$100", dbl: "$200", label: "A national coordinator for a month",
+        what: "Supports a national coordinator for one month, the local leader who gathers pastors and launches new cohorts." },
+      { id: "g500", amt: "$500", dbl: "$1,000", label: "Help 21 pastors attend training",
+        what: "Helps cover travel, meals and lodging for 21 pastors at a training event." },
+      { id: "g1200", amt: "$1,200", dbl: "$2,400", label: "A coordinator for a full year",
+        what: "Provides a full year of support for a national coordinator." }
+    ];
+    var state = { story: "haiti", gift: "g500" };
+    try { var saved = JSON.parse(localStorage.getItem("p2pJourney2") || "null"); if (saved) state = saved; } catch (e) {}
+
+    var giftEl = document.getElementById("giftList");
+    stories.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.id = s.id;
+      b.textContent = s.name + " · " + s.place;
+      b.addEventListener("click", function () { state.story = s.id; render(); });
+      chipsEl.appendChild(b);
+    });
+    gifts.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "gift"; b.dataset.id = g.id;
+      var amt = document.createElement("b"); amt.textContent = g.amt;
+      var dbl = document.createElement("span"); dbl.className = "dbl"; dbl.textContent = "\u2192 " + g.dbl + " with the match"; amt.appendChild(dbl);
+      var lab = document.createElement("span"); lab.textContent = g.label;
+      b.appendChild(amt); b.appendChild(lab);
+      b.addEventListener("click", function () { state.gift = g.id; render(); });
+      giftEl.appendChild(b);
+    });
+
+    function render() {
+      var s = stories.filter(function (x) { return x.id === state.story; })[0] || stories[0];
+      var g = gifts.filter(function (x) { return x.id === state.gift; })[0] || gifts[2];
+      [].forEach.call(chipsEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === s.id ? "true" : "false"); });
+      [].forEach.call(giftEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === g.id ? "true" : "false"); });
+      document.getElementById("storyPhoto").style.backgroundImage = "url(" + s.img + ")" + (s.img.indexOf("images/") === 0 ? "" : ", url(" + s.fallback + ")");
+      document.getElementById("storyPlace").textContent = s.place;
+      document.getElementById("storyMeta").textContent = s.place + " · " + s.source;
+      document.getElementById("storyHead").textContent = s.head;
+      document.getElementById("storyBody").textContent = s.body;
+      var q = document.getElementById("storyQuote");
+      if (s.quote) {
+        q.textContent = "“" + s.quote + "”";
+        var c = document.createElement("cite"); c.textContent = s.by; q.appendChild(c);
+        q.hidden = false;
+      } else { q.hidden = true; }
+      document.getElementById("impactAmt").textContent = "Your " + g.amt + " becomes " + g.dbl;
+      document.getElementById("impactWhat").textContent = g.what;
+      document.getElementById("impactBridge").textContent = s.bridge;
+      var btn = document.getElementById("impactBtn");
+      btn.textContent = "Give " + g.amt;
+      btn.href = DONATE;
+      try { localStorage.setItem("p2pJourney2", JSON.stringify(state)); } catch (e) {}
+    }
+    render();
+  }
+
+  /* ---------- forms ----------
+     data-mailchimp: subscribes to the Mailchimp audience (P2P_MAILCHIMP_URL).
+     data-endpoint="email": emails the answers to P2P_FORM_EMAIL; if the form has a checked "updates" box it also subscribes to Mailchimp.
+     In the claude.ai preview nothing is sent: the form validates and shows its thank-you with a preview note. */
+  var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  function values(form) {
+    var o = {};
+    [].forEach.call(form.elements, function (f) {
+      if (!f.name || f.type === "file" || f.type === "submit") return;
+      if ((f.type === "checkbox" || f.type === "radio") && !f.checked) return;
+      o[f.name] = o[f.name] ? o[f.name] + ", " + f.value : f.value;
+    });
+    return o;
+  }
+  function toMailchimp(v) {
+    return new Promise(function (resolve, reject) {
+      if (!P2P_MAILCHIMP_URL) return reject(new Error("Mailchimp URL not set"));
+      var tags = (v.interests || v.interest || "").split(", ").map(function (x) { return P2P_MAILCHIMP_TAGS[x]; }).filter(Boolean);
+      var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "" };
+      if (tags.length) q.tags = tags.join(",");
+      var cb = "p2pmc" + Date.now();
+      var url = P2P_MAILCHIMP_URL.replace("/post?", "/post-json?") + "&" + Object.keys(q).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(q[k]); }).join("&") + "&c=" + cb;
+      var sc = document.createElement("script");
+      window[cb] = function (r) { delete window[cb]; sc.remove(); (r.result === "success" || /already subscribed/i.test(r.msg || "")) ? resolve() : reject(new Error(r.msg)); };
+      sc.onerror = function () { delete window[cb]; reject(new Error("network")); };
+      sc.src = url; document.body.appendChild(sc);
+    });
+  }
+  function toEmail(v, subject) {
+    var body = {}; Object.keys(v).forEach(function (k) { if (k !== "_honey") body[k] = v[k]; });
+    body._subject = subject || body._subject || "New message from the P2P website";
+    body._template = "table"; body._captcha = "false";
+    return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(P2P_FORM_EMAIL), {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); });
+  }
+  [].forEach.call(document.querySelectorAll("div[data-form]"), function (wrap) {
+    var form = wrap.querySelector("form");
+    if (!form) return;
+    var err = form.querySelector(".err");
+    var thanks = wrap.querySelector(".thanks");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var msg = "";
+      if (form.dataset.checks && !form.querySelector('input[name="' + form.dataset.checks + '"]:checked'))
+        msg = form.dataset.checks === "interest" ? "Choose church partnership, teaching, or both." : "Choose at least one thing you'd like to receive.";
+      (form.dataset.required || "").split(",").forEach(function (n) {
+        var f = form.elements[n];
+        if (!msg && f && !String(f.value).trim()) {
+          var label = f.closest("label");
+          msg = "Please fill in “" + (label ? label.childNodes[0].textContent.trim() : n) + ".”";
+          f.focus();
+        }
+      });
+      if (!msg && form.dataset.email && !emailOk(form.elements[form.dataset.email].value.trim()))
+        msg = "Please enter a valid email address, like name@example.com.";
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      var v = values(form);
+      if (v._honey) return;
+
+      var btn = form.querySelector("button[type=submit]");
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = "Sending…";
+      var done = function () {
+        var first = form.elements.first_name;
+        if (first && first.value.trim()) thanks.querySelector("h2").textContent = "Thank you, " + first.value.trim() + ".";
+        if (!P2P_LIVE) { var n = document.createElement("p"); n.className = "fine"; n.textContent = "Preview only: nothing was sent. This form sends once the site is live on p2pnetworks.org."; thanks.appendChild(n); }
+        form.hidden = true;
+        var head = wrap.querySelector(":scope > h2"); var sub = wrap.querySelector(":scope > .sub");
+        if (head) head.hidden = true; if (sub) sub.hidden = true;
+        thanks.hidden = false;
+      };
+      if (!P2P_LIVE) { done(); return; }
+      var jobs = [];
+      if (wrap.hasAttribute("data-mailchimp")) {
+        /* Until Mailchimp is connected, sign-ups are emailed instead so none are lost. */
+        jobs.push(P2P_MAILCHIMP_URL ? toMailchimp(v) : toEmail(v, "New updates & prayer sign-up from the website"));
+      }
+      if (wrap.dataset.endpoint === "email") {
+        jobs.push(toEmail(v, form.elements._subject && form.elements._subject.value));
+        if (v.updates && P2P_MAILCHIMP_URL) jobs.push(toMailchimp(v).catch(function () {}));
+      }
+      Promise.all(jobs).then(done).catch(function () {
+        btn.disabled = false; btn.textContent = label;
+        err.textContent = "That didn't go through. Check your connection and try again, or email info@p2pnetworks.org.";
+        err.hidden = false;
+      });
+    });
+  });
+
+  /* ---------- copy buttons ---------- */
+  [].forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var text = b.dataset.copy;
+      var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { select(); });
+      else select();
+      function select() { var c = b.previousElementSibling; var r = document.createRange(); r.selectNodeContents(c); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    });
+  });
+})();
+
+/* ---------- training map ---------- */
+(function () {
+  var data = window.P2P_MAP, svg = document.getElementById("p2pMap");
+  if (!data || !svg) return;
+  var NS = "http://www.w3.org/2000/svg", C = data.countries, keys = Object.keys(C);
+  var DONATE = P2P_LIVE ? "donate.html#give" : P2P_GIVE_URL;
+  var view = [0, 0, data.W, data.H], sel = null, tip = document.getElementById("mapTip"), frame = document.getElementById("mapFrame");
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  svg.setAttribute("viewBox", view.join(" "));
+  svg.appendChild(el("path", { d: data.base, class: "land" }));
+  var gC = el("g", {}), gD = el("g", {}), ring = el("circle", { class: "ring", r: 4 });
+  svg.appendChild(gC); svg.appendChild(gD);
+  var shapes = {}, dots = {}, hits = {};
+  keys.forEach(function (k) {
+    var c = C[k], cls = c.status === "upcoming" ? "soon" : "on";
+    var p = el("path", { d: c.d, class: "ctry " + cls, tabindex: "-1" });
+    var d = el("circle", { cx: c.c[0], cy: c.c[1], r: 3, class: "dot " + cls });
+    var h = el("circle", { cx: c.c[0], cy: c.c[1], r: 9, class: "hit" });
+    [p, d, h].forEach(function (n) {
+      n.addEventListener("click", function () { select(k); });
+      n.addEventListener("mousemove", function (e) { showTip(e, c.name); });
+      n.addEventListener("mouseleave", function () { tip.hidden = true; });
+    });
+    gC.appendChild(p); gD.appendChild(d); gD.appendChild(h);
+    shapes[k] = p; dots[k] = d; hits[k] = h;
+  });
+  gD.appendChild(ring);
+  function showTip(e, name) {
+    var r = frame.getBoundingClientRect();
+    tip.textContent = name; tip.hidden = false;
+    tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px";
+  }
+  /* region zoom: fit the region's markers, keep 2:1 */
+  function fit(region) {
+    if (region === "world") return [0, 0, data.W, data.H];
+    var pts = keys.filter(function (k) { return C[k].region === region; }).map(function (k) { return C[k].c; });
+    var x0 = Math.min.apply(0, pts.map(function (p) { return p[0]; })), x1 = Math.max.apply(0, pts.map(function (p) { return p[0]; }));
+    var y0 = Math.min.apply(0, pts.map(function (p) { return p[1]; })), y1 = Math.max.apply(0, pts.map(function (p) { return p[1]; }));
+    var w = Math.max(x1 - x0, 60) + 90, h = Math.max(y1 - y0, 40) + 70;
+    if (w / h < 2) w = h * 2; else h = w / 2;
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    return [cx - w / 2, cy - h / 2, w, h];
+  }
+  var anim;
+  function zoomTo(target) {
+    cancelAnimationFrame(anim);
+    var from = view.slice(), t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+    (function step(t) {
+      var p = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3);
+      view = from.map(function (v, i) { return v + (target[i] - v) * e; });
+      svg.setAttribute("viewBox", view.join(" "));
+      var s = view[2] / data.W;
+      keys.forEach(function (k) { dots[k].setAttribute("r", (k === sel ? 4.2 : 3) * s); hits[k].setAttribute("r", 10 * s); dots[k].setAttribute("stroke-width", 1 * s); });
+      ring.setAttribute("r", 4.2 * s); ring.setAttribute("stroke-width", 1.4 * s);
+      if (p < 1) anim = requestAnimationFrame(step);
+    })(t0);
+  }
+  var tabs = document.querySelectorAll(".map-tab");
+  [].forEach.call(tabs, function (b) {
+    b.addEventListener("click", function () {
+      [].forEach.call(tabs, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      zoomTo(fit(b.dataset.region));
+    });
+  });
+  /* country list */
+  var list = document.getElementById("mapList"), btns = {};
+  keys.slice().sort(function (a, b) { return (C[a].status > C[b].status ? 1 : C[a].status < C[b].status ? -1 : 0) || C[a].name.localeCompare(C[b].name); })
+    .forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = C[k].name;
+      if (C[k].status === "upcoming") b.className = "soon";
+      b.addEventListener("click", function () { select(k); });
+      list.appendChild(b); btns[k] = b;
+    });
+  var card = document.getElementById("mapCard");
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function select(k) {
+    sel = k; var c = C[k], soon = c.status === "upcoming";
+    keys.forEach(function (x) {
+      shapes[x].classList.toggle("sel", x === k); dots[x].classList.toggle("sel", x === k);
+      btns[x].setAttribute("aria-pressed", x === k ? "true" : "false");
+    });
+    var s = view[2] / data.W;
+    keys.forEach(function (x) { dots[x].setAttribute("r", (x === k ? 4.2 : 3) * s); });
+    ring.setAttribute("cx", c.c[0]); ring.setAttribute("cy", c.c[1]); ring.setAttribute("r", 4.2 * s); ring.setAttribute("stroke-width", 1.4 * s);
+    gD.appendChild(ring);
+    var evgN = parseFloat(c.evg), h = "";
+    h += '<span class="chip-s' + (soon ? " soon" : "") + '">' + (soon ? "Coming soon" : "Training pastors") + "</span>";
+    h += "<h3>" + esc(c.name) + "</h3>";
+    if (c.since) h += '<div class="since">P2P’s first country · since ' + esc(c.since) + "</div>";
+    h += '<p class="note">' + esc(c.note) + "</p>";
+    if (c.loc) h += '<div class="p2p"><div><b>' + c.loc + "</b><span>training locations (2024)</span></div><div><b>" + c.courses + "</b><span>courses taught (2024)</span></div></div>";
+    h += "<h4>The need · Joshua Project</h4><dl>";
+    h += "<dt>Population</dt><dd>" + esc(c.pop) + "</dd>";
+    h += "<dt>People groups</dt><dd>" + esc(c.pg) + "</dd>";
+    if (c.upg) h += "<dt>Unreached groups</dt><dd>" + esc(c.upg) + "</dd>";
+    h += "<dt>Primary religion</dt><dd>" + esc(c.rel) + "</dd></dl>";
+    h += '<div class="evg"><small>Evangelical: ' + esc(c.evg) + "</small>";
+    if (!isNaN(evgN)) h += '<div class="track"><div class="fill" style="width:' + Math.min(100, evgN * 2) + '%"></div></div>';
+    h += "</div>";
+    h += '<div class="links"><a class="btn btn-orange" href="' + DONATE + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (soon ? "Help launch training in " + esc(c.name.replace(/ \(.*\)/, "")) : "Train a pastor in " + esc(c.name)) + "</a>";
+    h += '<a class="jp" href="https://joshuaproject.net/countries/' + c.jp + '" target="_blank" rel="noopener">See ' + esc(c.name) + " on Joshua Project →</a></div>";
+    card.innerHTML = h;
+  }
+  select("SV");
+})();
+
+/* ---------- Addition / Multiplication / Movement illustration ---------- */
+(function () {
+  var svg = document.getElementById("mvSvg");
+  if (!svg) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var YEARS = 5, PER = 12;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var C = { hub: "#ffffff", co: "#e8701a", co2: "#f4b27c", line: "#a9c2be", fz: "#a9c2be" };
+  var MODES = {
+    add: {
+      title: "Addition",
+      desc: "One instructor teaches one cohort at a time. Pastors are trained, but not to train other pastors, so growth stops whenever the instructor stops.",
+      count: function (y) { return PER * y; },
+      who: function () { return "1 instructor"; }
+    },
+    mult: {
+      title: "Multiplication",
+      desc: "One field leader trains several cohorts continuously and encourages pastors to train others, but doesn't equip and release them to do it. More pastors are reached, but everything still runs through one leader.",
+      count: function (y) { return PER * 4 * y; },
+      who: function () { return "1 field leader"; }
+    },
+    move: {
+      title: "Movement",
+      desc: "Pastors are trained to train pastors. They are equipped, released and encouraged to train other pastors to train pastors, and the movement takes on an organic life of its own. This is what P2P exists to spark.",
+      count: function (y) { var c = 0; for (var g = 0; g < y; g++) c += Math.pow(3, g); return PER * c; },
+      who: function (y) { var c = 0; for (var g = 1; g < y; g++) c += Math.pow(3, g); return c ? c + " pastor-trainers" : "1 P2P trainer"; }
+    }
+  };
+  /* steady pseudo-random so the drawing looks organic but never jumps around */
+  var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+  function el(tag, a, parent) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+  function curve(x1, y1, x2, y2, bend) {
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+    return "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " Q" + (mx - dy * bend).toFixed(1) + " " + (my + dx * bend).toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+  }
+  function cohort(x, y, r, year, color, ring) {
+    var g = el("g", { "class": "n", "data-y": year });
+    if (ring) el("circle", { cx: x, cy: y, r: r + 3.5, fill: "none", stroke: "#fff", "stroke-width": 1.4, opacity: 0.85 }, g);
+    el("circle", { cx: x, cy: y, r: r, fill: color }, g);
+    return g;
+  }
+  function link(d, year, cls, extra) { var a = { d: d, fill: "none", stroke: C.line, "stroke-width": 1.4, "class": "l" + (cls ? " " + cls : ""), "data-y": year }; for (var k in extra) a[k] = extra[k]; return el("path", a); }
+  function hub(x, y, label, inside) {
+    var g = el("g", { "class": "n on", "data-y": 0 });
+    el("circle", { cx: x, cy: y, r: inside ? 24 : 20, fill: C.hub }, g);
+    el("circle", { cx: x, cy: y, r: inside ? 30 : 26, fill: "none", stroke: "#fff", "stroke-opacity": 0.3 }, g);
+    var t = el("text", { x: x, y: inside ? y + 5 : y + 44, "class": "hubtxt" }, g);
+    if (inside) t.setAttribute("style", "fill:#0f3c42;font-size:14px");
+    t.textContent = label; return g;
+  }
+
+  function draw(mode) {
+    svg.innerHTML = ""; seed = 7;
+    if (mode === "add") {
+      var hx = 95, hy = 230;
+      for (var y = 1; y <= YEARS; y++) {
+        var x = 225 + (y - 1) * 128, yy = hy + [-90, 70, -60, 90, -80][y - 1];
+        link("M" + hx + " " + hy + " L" + x + " " + yy, y, "", { "stroke-width": 1.6 });
+        cohort(x, yy, 18, y, C.co);
+        var t = el("text", { x: x, y: yy + 42, "class": "hubtxt n", "data-y": y }); t.textContent = "Year " + y;
+      }
+      hub(hx, hy, "Instructor");
+    } else if (mode === "mult") {
+      var cx = 400, cy = 228;
+      for (var y2 = 1; y2 <= YEARS; y2++) {
+        for (var k = 0; k < 4; k++) {
+          var ang = (k * 90 + y2 * 27 + 20) * Math.PI / 180, rad = 34 + y2 * 37;
+          var x2 = cx + Math.cos(ang) * rad * 1.75, y3 = cy + Math.sin(ang) * rad;
+          link(curve(cx, cy, x2, y3, 0.08), y2);
+          cohort(x2, y3, 9, y2, C.co);
+          if ((k + y2) % 3 === 0) {
+            var fx = x2 + Math.cos(ang + 0.5) * 34, fy = y3 + Math.sin(ang + 0.5) * 22;
+            link(curve(x2, y3, fx, fy, 0.2), y2, "fz", { "stroke-dasharray": "3 4", stroke: C.fz });
+            el("circle", { cx: fx, cy: fy, r: 4.5, fill: "none", stroke: C.fz, "stroke-dasharray": "2 2", "class": "n fz", "data-y": y2 });
+          }
+        }
+      }
+      hub(cx, cy, "Field leader");
+    } else {
+      var ox = 400, oy = 232, R = [0, 52, 108, 160, 205], RS = [13, 10, 7.5, 6, 4.8];
+      var gen = [{ x: ox, y: oy, a0: -Math.PI, a1: Math.PI }];
+      /* year 1: the first cohort sits beside the P2P trainer */
+      var first = { x: ox + 72, y: oy - 6, a0: -Math.PI, a1: Math.PI };
+      link(curve(ox, oy, first.x, first.y, 0.2), 1);
+      var nodes = [[first]];
+      for (var g = 1; g < YEARS; g++) {
+        var next = [];
+        nodes[g - 1].forEach(function (p) {
+          var span = (p.a1 - p.a0) / 3;
+          for (var c = 0; c < 3; c++) {
+            var a0 = p.a0 + span * c, a1 = a0 + span, a = (a0 + a1) / 2 + (rnd() - 0.5) * span * 0.5;
+            var r = R[g] + (rnd() - 0.5) * 18;
+            var n = { x: ox + Math.cos(a) * r * 1.6, y: oy + Math.sin(a) * r * 1.02, a0: a0, a1: a1 };
+            link(curve(p.x, p.y, n.x, n.y, (rnd() - 0.5) * 0.5), g + 1, "", { stroke: g < 2 ? C.line : "#f4b27c", "stroke-width": g > 2 ? 1 : 1.4 });
+            next.push(n);
+          }
+        });
+        nodes.push(next);
+      }
+      nodes.forEach(function (list, g) {
+        list.forEach(function (n) { cohort(n.x, n.y, RS[g], g + 1, g === 0 ? C.co : (g % 2 ? C.co2 : C.co), g < YEARS - 1); });
+      });
+      hub(ox, oy, "P2P", true);
+    }
+  }
+
+  var mode = "add", year = 1, timer = null;
+  var range = document.getElementById("mvYear"), playBtn = document.getElementById("mvPlay"), ico = document.getElementById("mvPlayIco");
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function render() {
+    [].forEach.call(svg.querySelectorAll("[data-y]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-y") <= year); });
+    var m = MODES[mode];
+    document.getElementById("mvTitle").textContent = m.title;
+    document.getElementById("mvDesc").textContent = m.desc;
+    document.getElementById("mvYearOut").textContent = year;
+    document.getElementById("mvCount").textContent = fmt(m.count(year));
+    document.getElementById("mvWho").textContent = m.who(year);
+    range.value = year;
+    var max = Math.max(MODES.add.count(year), MODES.mult.count(year), MODES.move.count(year));
+    [].forEach.call(document.querySelectorAll(".mv-bar"), function (b) {
+      var v = MODES[b.getAttribute("data-m")].count(year);
+      b.querySelector("b").style.width = (v / max * 100) + "%";
+      b.querySelector("em").textContent = fmt(v);
+      b.classList.toggle("cur", b.getAttribute("data-m") === mode);
+    });
+  }
+  function stop() { clearInterval(timer); timer = null; ico.setAttribute("d", "M7 4l13 8-13 8z"); playBtn.setAttribute("aria-label", "Play five years"); }
+  function play() {
+    if (timer) { stop(); return; }
+    if (year >= YEARS) { year = 1; render(); }
+    ico.setAttribute("d", "M6 4h4v16H6zM14 4h4v16h-4z"); playBtn.setAttribute("aria-label", "Pause");
+    timer = setInterval(function () { if (year >= YEARS) { stop(); return; } year++; render(); }, reduce ? 300 : 1100);
+  }
+  function setMode(m) {
+    stop(); mode = m;
+    [].forEach.call(document.querySelectorAll(".mv-tab"), function (t) { t.setAttribute("aria-selected", t.getAttribute("data-mode") === m ? "true" : "false"); });
+    draw(m); year = 1;
+    var lg = document.querySelector(".mv-legend");
+    if (lg) lg.setAttribute("data-mode", m);
+    requestAnimationFrame(function () { render(); if (!reduce) setTimeout(play, 350); else { year = YEARS; render(); } });
+  }
+  [].forEach.call(document.querySelectorAll(".mv-tab"), function (t) { t.addEventListener("click", function () { setMode(t.getAttribute("data-mode")); }); });
+  document.querySelector(".mv-tabs").addEventListener("keydown", function (e) {
+    var keys = ["add", "mult", "move"], i = keys.indexOf(mode);
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var n = keys[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3]; setMode(n); document.querySelector('.mv-tab[data-mode="' + n + '"]').focus(); e.preventDefault(); }
+  });
+  playBtn.addEventListener("click", play);
+  range.addEventListener("input", function () { stop(); year = +range.value; render(); });
+  document.querySelector(".mv-legend").setAttribute("data-mode", mode);
+  draw(mode); render();
+  /* play Addition once the first time the illustration scrolls into view */
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.45 });
+    io.observe(svg);
+  }
+})();
+
+/* ---------- FAQ: search, and open a question linked by #id ---------- */
+(function () {
+  var box = document.getElementById("faqSearch");
+  if (!box) return;
+  var items = [].slice.call(document.querySelectorAll(".faq"));
+  var groups = [].slice.call(document.querySelectorAll(".faq-group"));
+  var empty = document.getElementById("faqEmpty");
+  box.addEventListener("input", function () {
+    var q = box.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (d) {
+      var hit = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+      d.hidden = !hit; if (hit) shown++;
+      if (q && hit) d.open = true;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector(".faq:not([hidden])"); });
+    empty.hidden = shown > 0;
+  });
+  function openHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains("faq")) { t.open = true; t.scrollIntoView({ block: "start" }); }
+  }
+  openHash(); window.addEventListener("hashchange", openHash);
+})();
