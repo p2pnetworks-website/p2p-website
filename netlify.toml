@@ -1,0 +1,4 @@
+# The site is plain HTML: no build step. Publish the repository folder as-is.
+[build]
+  publish = "."
+  command = ""
