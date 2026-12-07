@@ -17,7 +17,7 @@ var P2P_MAILCHIMP_TAGS = {};
 var P2P_MAILCHIMP_SITE_TAG = "";
 /* Google Analytics 4: paste the Measurement ID (looks like "G-XXXXXXXXXX") from Admin > Data streams.
    Stats only load on p2pnetworks.org, so test and preview visits aren't counted. */
-var P2P_GA4_ID = "";
+var P2P_GA4_ID = "G-FGGY7N1V9S";
 /* ============================================================= */
 var P2P_LIVE = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
 /* visitor stats: loads Google Analytics and records a few key actions (give clicks, forms, map, story) */
