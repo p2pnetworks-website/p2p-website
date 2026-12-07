@@ -12,8 +12,25 @@ var P2P_FORM_EMAIL = "tad@p2pnetworks.org";
 var P2P_MAILCHIMP_URL = "";
 /* Optional Mailchimp tag IDs per checkbox, so automations can start from a tag, e.g. { "Prayer needs": "12345" }. */
 var P2P_MAILCHIMP_TAGS = {};
+/* Google Analytics 4: paste the Measurement ID (looks like "G-XXXXXXXXXX") from Admin > Data streams.
+   Stats only load on p2pnetworks.org, so test and preview visits aren't counted. */
+var P2P_GA4_ID = "";
 /* ============================================================= */
 var P2P_LIVE = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
+/* visitor stats: loads Google Analytics and records a few key actions (give clicks, forms, map, story) */
+function p2pTrack(name, params) { if (window.gtag) window.gtag("event", name, params || {}); }
+(function () {
+  if (!P2P_GA4_ID || !/(^|\.)p2pnetworks\.org$/i.test(location.hostname)) return;
+  var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(P2P_GA4_ID);
+  document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date()); window.gtag("config", P2P_GA4_ID);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a && /donate\.html|#give|tithe\.ly/.test(a.getAttribute("href") || "")) p2pTrack("give_click", { link_text: (a.textContent || "").trim().slice(0, 60), page: location.pathname });
+  }, true);
+})();
 function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTMAS_GIVE_URL) ? P2P_CHRISTMAS_GIVE_URL : P2P_GIVE_URL; }
 
 (function () {
@@ -221,6 +238,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         var head = wrap.querySelector(":scope > h2"); var sub = wrap.querySelector(":scope > .sub");
         if (head) head.hidden = true; if (sub) sub.hidden = true;
         thanks.hidden = false;
+        p2pTrack(wrap.hasAttribute("data-mailchimp") ? "sign_up" : "form_submit", { page: location.pathname });
       };
       if (!P2P_LIVE) { done(); return; }
       var jobs = [];
@@ -338,6 +356,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     [].forEach.call(tabs, function (x) { x.setAttribute("aria-pressed", x.dataset.region === region ? "true" : "false"); });
   }
   function choose(k) {
+    p2pTrack("map_country", { country: C[k].name });
     var region = REG[C[k].region] ? C[k].region : "world";
     setTab(region); zoomTo(fit(region)); select(k);
   }
@@ -572,7 +591,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       timer = setTimeout(function () {
         var i = ORDER.indexOf(mode);
         if (i < ORDER.length - 1) { show(ORDER[i + 1]); tick(); }
-        else { ended = true; playing = false; render(); setIcon(); }
+        else { ended = true; playing = false; render(); setIcon(); p2pTrack("story_complete"); }
       }, HOLD[mode]);
     }
   }
