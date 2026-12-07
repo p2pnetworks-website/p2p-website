@@ -15,6 +15,8 @@ var P2P_MAILCHIMP_TAGS = {};
 /* Mailchimp tag ID for "Website", added to everyone who signs up through the site.
    (Mailchimp shows it in the embedded form code as <input type="hidden" name="tags" value="1234567">.) */
 var P2P_MAILCHIMP_SITE_TAG = "";
+/* Merge tag of the audience's existing "Signup source" text field. Website sign-ups fill it with "Website: <form name>". */
+var P2P_MAILCHIMP_SOURCE_FIELD = "MMERGE7";
 /* Google Analytics 4: paste the Measurement ID (looks like "G-XXXXXXXXXX") from Admin > Data streams.
    Stats only load on p2pnetworks.org, so test and preview visits aren't counted. */
 var P2P_GA4_ID = "G-FGGY7N1V9S";
@@ -192,14 +194,24 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       var tags = (v.interests || v.interest || "").split(", ").map(function (x) { return P2P_MAILCHIMP_TAGS[x]; }).filter(Boolean);
       if (P2P_MAILCHIMP_SITE_TAG) tags.unshift(P2P_MAILCHIMP_SITE_TAG);
       /* SOURCE = which website form they used (an optional "Signup source" audience field with merge tag SOURCE). */
-      var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "", SOURCE: "Website: " + (source || location.pathname) };
+      var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "" };
+      if (P2P_MAILCHIMP_SOURCE_FIELD) q[P2P_MAILCHIMP_SOURCE_FIELD] = "Website: " + (source || location.pathname);
       if (tags.length) q.tags = tags.join(",");
-      var cb = "p2pmc" + Date.now();
-      var url = P2P_MAILCHIMP_URL.replace("/post?", "/post-json?") + "&" + Object.keys(q).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(q[k]); }).join("&") + "&c=" + cb;
-      var sc = document.createElement("script");
-      window[cb] = function (r) { delete window[cb]; sc.remove(); (r.result === "success" || /already subscribed/i.test(r.msg || "")) ? resolve() : reject(new Error(r.msg)); };
-      sc.onerror = function () { delete window[cb]; reject(new Error("network")); };
-      sc.src = url; document.body.appendChild(sc);
+      send(q, true);
+      function send(q, retry) {
+        var cb = "p2pmc" + Date.now() + Math.floor(Math.random() * 1e4);
+        var url = P2P_MAILCHIMP_URL.replace("/post?", "/post-json?") + "&" + Object.keys(q).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(q[k]); }).join("&") + "&c=" + cb;
+        var sc = document.createElement("script");
+        window[cb] = function (r) {
+          delete window[cb]; sc.remove();
+          if (r.result === "success" || /already subscribed/i.test(r.msg || "")) return resolve();
+          /* if Mailchimp rejects an extra field (source, phone), try once more with just name and email so nobody is lost */
+          if (retry) { var basic = { EMAIL: q.EMAIL, FNAME: q.FNAME, LNAME: q.LNAME }; if (q.tags) basic.tags = q.tags; return send(basic, false); }
+          reject(new Error(r.msg));
+        };
+        sc.onerror = function () { delete window[cb]; reject(new Error("network")); };
+        sc.src = url; document.body.appendChild(sc);
+      }
     });
   }
   function toEmail(v, subject) {
