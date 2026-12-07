@@ -12,6 +12,9 @@ var P2P_FORM_EMAIL = "tad@p2pnetworks.org";
 var P2P_MAILCHIMP_URL = "";
 /* Optional Mailchimp tag IDs per checkbox, so automations can start from a tag, e.g. { "Prayer needs": "12345" }. */
 var P2P_MAILCHIMP_TAGS = {};
+/* Mailchimp tag ID for "Website", added to everyone who signs up through the site.
+   (Mailchimp shows it in the embedded form code as <input type="hidden" name="tags" value="1234567">.) */
+var P2P_MAILCHIMP_SITE_TAG = "";
 /* Google Analytics 4: paste the Measurement ID (looks like "G-XXXXXXXXXX") from Admin > Data streams.
    Stats only load on p2pnetworks.org, so test and preview visits aren't counted. */
 var P2P_GA4_ID = "";
@@ -31,6 +34,9 @@ function p2pTrack(name, params) { if (window.gtag) window.gtag("event", name, pa
     if (a && /donate\.html|#give|tithe\.ly/.test(a.getAttribute("href") || "")) p2pTrack("give_click", { link_text: (a.textContent || "").trim().slice(0, 60), page: location.pathname });
   }, true);
 })();
+var P2P_MATCH_ON = new Date() <= P2P_MATCH_ENDS;
+/* after the match ends: hide every [data-match-only] element and the "→ $50 with the match" amounts, show [data-after-match] */
+if (!P2P_MATCH_ON) document.documentElement.classList.add("match-over");
 function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTMAS_GIVE_URL) ? P2P_CHRISTMAS_GIVE_URL : P2P_GIVE_URL; }
 
 (function () {
@@ -132,7 +138,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       var b = document.createElement("button");
       b.type = "button"; b.className = "gift"; b.dataset.id = g.id;
       var amt = document.createElement("b"); amt.textContent = g.amt;
-      var dbl = document.createElement("span"); dbl.className = "dbl"; dbl.textContent = "\u2192 " + g.dbl + " with the match"; amt.appendChild(dbl);
+      if (P2P_MATCH_ON) { var dbl = document.createElement("span"); dbl.className = "dbl"; dbl.textContent = "\u2192 " + g.dbl + " with the match"; amt.appendChild(dbl); }
       var lab = document.createElement("span"); lab.textContent = g.label;
       b.appendChild(amt); b.appendChild(lab);
       b.addEventListener("click", function () { state.gift = g.id; render(); });
@@ -180,11 +186,13 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     });
     return o;
   }
-  function toMailchimp(v) {
+  function toMailchimp(v, source) {
     return new Promise(function (resolve, reject) {
       if (!P2P_MAILCHIMP_URL) return reject(new Error("Mailchimp URL not set"));
       var tags = (v.interests || v.interest || "").split(", ").map(function (x) { return P2P_MAILCHIMP_TAGS[x]; }).filter(Boolean);
-      var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "" };
+      if (P2P_MAILCHIMP_SITE_TAG) tags.unshift(P2P_MAILCHIMP_SITE_TAG);
+      /* SOURCE = which website form they used (an optional "Signup source" audience field with merge tag SOURCE). */
+      var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "", SOURCE: "Website: " + (source || location.pathname) };
       if (tags.length) q.tags = tags.join(",");
       var cb = "p2pmc" + Date.now();
       var url = P2P_MAILCHIMP_URL.replace("/post?", "/post-json?") + "&" + Object.keys(q).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(q[k]); }).join("&") + "&c=" + cb;
@@ -244,11 +252,11 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       var jobs = [];
       if (wrap.hasAttribute("data-mailchimp")) {
         /* Until Mailchimp is connected, sign-ups are emailed instead so none are lost. */
-        jobs.push(P2P_MAILCHIMP_URL ? toMailchimp(v) : toEmail(v, "New updates & prayer sign-up from the website"));
+        jobs.push(P2P_MAILCHIMP_URL ? toMailchimp(v, wrap.dataset.source) : toEmail(v, "New updates & prayer sign-up from the website"));
       }
       if (wrap.dataset.endpoint === "email") {
         jobs.push(toEmail(v, form.elements._subject && form.elements._subject.value));
-        if (v.updates && P2P_MAILCHIMP_URL) jobs.push(toMailchimp(v).catch(function () {}));
+        if (v.updates && P2P_MAILCHIMP_URL) jobs.push(toMailchimp(v, wrap.dataset.source).catch(function () {}));
       }
       Promise.all(jobs).then(done).catch(function () {
         btn.disabled = false; btn.textContent = label;
