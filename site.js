@@ -8,13 +8,14 @@ var P2P_MATCH_ENDS = new Date("2026-12-31T23:59:59-06:00");
 /* Partner and instructor forms email here (via FormSubmit; the first submission sends a one-time confirm email to this address). */
 var P2P_FORM_EMAIL = "tad@p2pnetworks.org";
 /* Mailchimp: paste the form action URL from Audience > Signup forms > Embedded form,
-   e.g. "https://p2pnetworks.us21.list-manage.com/subscribe/post?u=XXXX&id=YYYY". */
-var P2P_MAILCHIMP_URL = "";
+   e.g. "https://p2pnetworks.us21.list-manage.com/subscribe/post?u=XXXX&id=YYYY".
+   Leave off the form's "&f_id=..." part: that form requires a mobile number, which the website doesn't ask for. */
+var P2P_MAILCHIMP_URL = "https://P2Pnetworks.us19.list-manage.com/subscribe/post?u=e34475605e1229e1b9bdb66e3&id=1a1f114844";
 /* Optional Mailchimp tag IDs per checkbox, so automations can start from a tag, e.g. { "Prayer needs": "12345" }. */
 var P2P_MAILCHIMP_TAGS = {};
 /* Mailchimp tag ID for "Website", added to everyone who signs up through the site.
    (Mailchimp shows it in the embedded form code as <input type="hidden" name="tags" value="1234567">.) */
-var P2P_MAILCHIMP_SITE_TAG = "";
+var P2P_MAILCHIMP_SITE_TAG = "24266791";
 /* Merge tag of the audience's existing "Signup source" text field. Website sign-ups fill it with "Website: <form name>". */
 var P2P_MAILCHIMP_SOURCE_FIELD = "MMERGE7";
 /* Google Analytics 4: paste the Measurement ID (looks like "G-XXXXXXXXXX") from Admin > Data streams.
