@@ -12,3 +12,5 @@ Site rules:
 - Giving links use the general Tithe.ly form (setting at the top of `site.js`).
 - Armenia is described only as training pastors from restricted Islamic nations.
 - No $300-per-pastor figure; no Baptist Faith and Message line.
+
+Hosting: Netlify team "Pastor to Pastor Training Networks" (project p2pwebtest). Every pull request gets a free Deploy Preview; merging to main publishes (15 credits per production deploy), so changes are batched.
