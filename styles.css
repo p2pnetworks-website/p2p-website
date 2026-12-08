@@ -642,3 +642,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* match switches off after P2P_MATCH_ENDS */
 .match-over [data-match-only],.match-over .level .arr,.match-over .level .to,.match-over .level .with{display:none!important}
 [data-after-match]{display:none}.match-over [data-after-match]{display:revert}
+
+/* SMS consent: Mailchimp's required disclosure, kept small */
+.sms-ok{margin-top:4px}
+.sms-ok .sms-legal{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.sms-ok .sms-legal a{color:var(--teal);text-decoration:underline}

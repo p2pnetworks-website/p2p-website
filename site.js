@@ -197,6 +197,12 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       /* SOURCE = which website form they used (an optional "Signup source" audience field with merge tag SOURCE). */
       var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "" };
       if (P2P_MAILCHIMP_SOURCE_FIELD) q[P2P_MAILCHIMP_SOURCE_FIELD] = "Website: " + (source || location.pathname);
+      /* text messages: only with the consent box checked; Mailchimp's SMS field wants +1XXXXXXXXXX */
+      if (v.sms && v.phone) {
+        var d = v.phone.replace(/[^\d+]/g, "");
+        if (/^\d{10}$/.test(d)) d = "+1" + d; else if (/^1\d{10}$/.test(d)) d = "+" + d;
+        q.SMSPHONE = d; q["SMSPHONE[country]"] = "US"; q["mc-SMSPHONE-ack"] = "true";
+      }
       if (tags.length) q.tags = tags.join(",");
       send(q, true);
       function send(q, retry) {
@@ -244,6 +250,9 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       });
       if (!msg && form.dataset.email && !emailOk(form.elements[form.dataset.email].value.trim()))
         msg = "Please enter a valid email address, like name@example.com.";
+      if (!msg && form.elements.sms && form.elements.sms.checked && (form.elements.phone.value.replace(/\D/g, "").length < 10)) {
+        msg = "Add your mobile number to get texts, or uncheck the text box."; form.elements.phone.focus();
+      }
       if (msg) { err.textContent = msg; err.hidden = false; return; }
       var v = values(form);
       if (v._honey) return;
