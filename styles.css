@@ -664,3 +664,4 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prose ul.loc-list{padding-left:0;margin-left:0;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .prose ul.loc-list li{margin:0;font-size:15.5px}
 .prose ul.loc-list li::before{display:none}
+.fund-note{margin:-4px 0 14px;padding:10px 14px;border-radius:10px;background:var(--orange-wash);border:1px solid var(--orange-soft)}

@@ -1,6 +1,14 @@
 /* ================= SITE SETTINGS: edit these ================= */
 /* General giving link (Tithe.ly). Used by every "Give" button outside the Christmas campaign. */
 var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab546d11&locationId=87f72361-3151-468e-bdd4-c25bbc86a2bc&fundId=8c6e1f40-35fa-4193-9dde-ef34cabafb3c";
+/* Designated Tithe.ly funds. A link to donate.html?fund=<key>#give opens the giving form with that fund selected. */
+var P2P_FUNDS = {
+  mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" }
+};
+function p2pGiveUrl(key) {
+  var f = P2P_FUNDS[key];
+  return f ? P2P_GIVE_URL.replace(/fundId=[^&]+/, "fundId=" + f.id) : P2P_GIVE_URL;
+}
 /* Christmas / Shepherd's Gift giving link. Used by match buttons until the match ends. Leave "" to use the general link. */
 var P2P_CHRISTMAS_GIVE_URL = "";
 /* Christmas match: banner and match buttons switch off after this date. */
@@ -61,13 +69,18 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     if (P2P_LIVE) { a.href = onGivePage ? "#give" : "donate.html#give"; a.removeAttribute("target"); a.removeAttribute("rel"); }
     else { a.href = P2P_GIVE_URL; a.target = "_blank"; a.rel = "noopener"; }
   });
+  var fundKey = (location.search.match(/[?&]fund=([a-z]+)/) || [])[1];
+  if (onGivePage && P2P_FUNDS[fundKey]) {
+    var gh = document.getElementById("give-h");
+    if (gh) gh.insertAdjacentHTML("afterend", '<p class="fund-note">Your gift will go to the <b>' + P2P_FUNDS[fundKey].label + '</b> fund.</p>');
+  }
   if (onGivePage && P2P_LIVE) {
     var gf = document.createElement("iframe");
-    gf.src = P2P_GIVE_URL; gf.title = "Give to Pastor to Pastor Training Networks";
+    gf.src = p2pGiveUrl(fundKey); gf.title = "Give to Pastor to Pastor Training Networks";
     gf.setAttribute("allow", "payment"); gf.loading = "lazy";
     var box = document.getElementById("giveEmbed"); box.innerHTML = ""; box.appendChild(gf);
     var fb = document.createElement("p"); fb.className = "fine";
-    fb.innerHTML = 'Form not showing? <a href="' + P2P_GIVE_URL + '" target="_blank" rel="noopener">Open it in a new tab</a>.';
+    fb.innerHTML = 'Form not showing? <a href="' + p2pGiveUrl(fundKey) + '" target="_blank" rel="noopener">Open it in a new tab</a>.';
     box.parentNode.appendChild(fb);
   }
   /* partner page: #church or #teach preselects the matching box */
@@ -439,7 +452,8 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       h += "</div>";
     }
     var place = c.short || c.name.replace(/ \(.*\)/, "");
-    h += '<div class="links"><a class="btn btn-orange" href="' + DONATE + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (c.cta ? esc(c.cta) : soon ? "Help launch training in " + esc(place) : "Train a pastor in " + esc(place)) + "</a>";
+    var href = c.fund ? (P2P_LIVE ? "donate.html?fund=" + c.fund + "#give" : p2pGiveUrl(c.fund)) : DONATE;
+    h += '<div class="links"><a class="btn btn-orange" href="' + href + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (c.cta ? esc(c.cta) : soon ? "Help launch training in " + esc(place) : "Train a pastor in " + esc(place)) + "</a>";
     if (c.jp) h += '<a class="jp" href="https://joshuaproject.net/countries/' + c.jp + '" target="_blank" rel="noopener">See ' + esc(c.name) + " on Joshua Project →</a>";
     h += "</div>";
     card.innerHTML = h;
