@@ -71,7 +71,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 500px at 85% 20%,rgba(232,112,26,.12),transparent 60%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-block:72px 88px}
-.hero h1{font-size:clamp(42px,6vw,78px);font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:1.02;margin-top:18px}
+.hero h1{font-size:clamp(30px,4.5vw,58px);font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:1.02;margin-top:18px}
 .hero h1 em{color:var(--orange);display:block}
 .hero .lede{margin-top:24px}
 .hero .btn-row{margin-top:34px}
@@ -647,3 +647,4 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sms-ok{margin-top:4px}
 .sms-ok .sms-legal{font-size:12.5px;line-height:1.5;color:var(--muted)}
 .sms-ok .sms-legal a{color:var(--teal);text-decoration:underline}
+.hero h1 span{display:block}

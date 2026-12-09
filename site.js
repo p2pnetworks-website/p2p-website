@@ -467,7 +467,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     },
     move: {
       title: "Movement",
-      desc: "Pastors are trained to train pastors. They are equipped, released and encouraged to train other pastors to train pastors, and the movement takes on an organic life of its own. This is what P2P exists to spark.",
+      desc: "Pastors are trained to train pastors. They are equipped, released and encouraged to train other pastors to train pastors, and the movement takes on an organic life of its own. This is what P2P exists to fuel.",
       count: function (y) { var c = 0; for (var g = 0; g < y; g++) c += Math.pow(3, g); return PER * c; },
       who: function (y) { var c = 0; for (var g = 1; g < y; g++) c += Math.pow(3, g); return c ? c + " pastor-trainers" : "1 P2P trainer"; }
     }
@@ -569,7 +569,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   function caption() {
     if (ended) {
       capY.textContent = "Same five years";
-      capT.textContent = "Addition " + fmt(MODES.add.count(YEARS)) + " · Multiplication " + fmt(MODES.mult.count(YEARS)) + " · Movement " + fmt(MODES.move.count(YEARS)) + ". P2P exists to spark movements.";
+      capT.textContent = "Addition " + fmt(MODES.add.count(YEARS)) + " · Multiplication " + fmt(MODES.mult.count(YEARS)) + " · Movement " + fmt(MODES.move.count(YEARS)) + ". P2P exists to fuel movements.";
       return;
     }
     var c = CAPS[mode], y = year; while (y > 1 && !c[y]) y--;
