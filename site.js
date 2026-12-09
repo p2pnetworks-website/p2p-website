@@ -388,22 +388,22 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   function choose(k) {
     p2pTrack("map_country", { country: C[k].name });
     var region = REG[C[k].region] ? C[k].region : "world";
-    setTab(region); zoomTo(fit(region)); select(k);
+    setTab(region); zoomTo(k === "MENA" ? [440, 110, 300, 150] : fit(region)); select(k);
   }
   pick.addEventListener("change", function () { if (pick.value) choose(pick.value); });
   /* headline count + "launching soon" chips, built from the map data */
   var countEl = document.getElementById("mapCount");
   if (countEl) {
     var live = keys.filter(function (k) { return C[k].status !== "upcoming"; }).length;
-    var SOON_ORDER = ["EG", "AM"];
+    var SOON_ORDER = ["MENA"];
     var soonKeys = keys.filter(function (k) { return C[k].status === "upcoming"; }).sort(function (a, b) {
       var ia = SOON_ORDER.indexOf(a), ib = SOON_ORDER.indexOf(b);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || C[a].name.localeCompare(C[b].name);
     });
-    var html = '<span class="mc-live"><b>' + live + ' countries</b> with active training</span>';
+    var html = '<span class="mc-live"><b>' + live + ' countries</b> served</span>';
     if (soonKeys.length) {
       html += '<span class="mc-soon"><b>Launching soon:</b>';
-      soonKeys.forEach(function (k) { html += '<button type="button" class="mc-chip" data-k="' + k + '">' + C[k].name.replace(/ \(.*\)/, "") + "</button>"; });
+      soonKeys.forEach(function (k) { html += '<button type="button" class="mc-chip" data-k="' + k + '">' + (k === "MENA" ? "Middle East &amp; North Africa" : C[k].name.replace(/ \(.*\)/, "")) + "</button>"; });
       html += "</span>";
     }
     countEl.innerHTML = html;
@@ -428,17 +428,20 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     h += "<h3>" + esc(c.name) + "</h3>";
     if (c.since) h += '<div class="since">P2P’s first country · since ' + esc(c.since) + "</div>";
     h += '<p class="note">' + esc(c.note) + "</p>";
-    if (c.loc) h += '<div class="p2p"><div><b>' + c.loc + "</b><span>training locations (2024)</span></div><div><b>" + c.courses + "</b><span>courses taught (2024)</span></div></div>";
-    h += "<h4>The need · Joshua Project</h4><dl>";
-    h += "<dt>Population</dt><dd>" + esc(c.pop) + "</dd>";
-    h += "<dt>People groups</dt><dd>" + esc(c.pg) + "</dd>";
-    if (c.upg) h += "<dt>Unreached groups</dt><dd>" + esc(c.upg) + "</dd>";
-    h += "<dt>Primary religion</dt><dd>" + esc(c.rel) + "</dd></dl>";
-    h += '<div class="evg"><small>Evangelical: ' + esc(c.evg) + "</small>";
-    if (!isNaN(evgN)) h += '<div class="track"><div class="fill" style="width:' + Math.min(100, evgN * 2) + '%"></div></div>';
+    if (c.pop) {
+      h += "<h4>The need · Joshua Project</h4><dl>";
+      h += "<dt>Population</dt><dd>" + esc(c.pop) + "</dd>";
+      h += "<dt>People groups</dt><dd>" + esc(c.pg) + "</dd>";
+      if (c.upg) h += "<dt>Unreached groups</dt><dd>" + esc(c.upg) + "</dd>";
+      h += "<dt>Primary religion</dt><dd>" + esc(c.rel) + "</dd></dl>";
+      h += '<div class="evg"><small>Evangelical: ' + esc(c.evg) + "</small>";
+      if (!isNaN(evgN)) h += '<div class="track"><div class="fill" style="width:' + Math.min(100, evgN * 2) + '%"></div></div>';
+      h += "</div>";
+    }
+    var place = c.short || c.name.replace(/ \(.*\)/, "");
+    h += '<div class="links"><a class="btn btn-orange" href="' + DONATE + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (soon ? "Help launch training in " + esc(place) : "Train a pastor in " + esc(place)) + "</a>";
+    if (c.jp) h += '<a class="jp" href="https://joshuaproject.net/countries/' + c.jp + '" target="_blank" rel="noopener">See ' + esc(c.name) + " on Joshua Project →</a>";
     h += "</div>";
-    h += '<div class="links"><a class="btn btn-orange" href="' + DONATE + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (soon ? "Help launch training in " + esc(c.name.replace(/ \(.*\)/, "")) : "Train a pastor in " + esc(c.name)) + "</a>";
-    h += '<a class="jp" href="https://joshuaproject.net/countries/' + c.jp + '" target="_blank" rel="noopener">See ' + esc(c.name) + " on Joshua Project →</a></div>";
     card.innerHTML = h;
   }
   select("SV");
@@ -467,7 +470,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     },
     move: {
       title: "Movement",
-      desc: "Pastors are trained to train pastors. They are equipped, released and encouraged to train other pastors to train pastors, and the movement takes on an organic life of its own. This is what P2P exists to spark.",
+      desc: "Pastors are trained to train pastors. They are equipped, released and encouraged to train other pastors to train pastors, and the movement takes on an organic life of its own. This is what P2P exists to fuel.",
       count: function (y) { var c = 0; for (var g = 0; g < y; g++) c += Math.pow(3, g); return PER * c; },
       who: function (y) { var c = 0; for (var g = 1; g < y; g++) c += Math.pow(3, g); return c ? c + " pastor-trainers" : "1 P2P trainer"; }
     }
@@ -569,7 +572,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   function caption() {
     if (ended) {
       capY.textContent = "Same five years";
-      capT.textContent = "Addition " + fmt(MODES.add.count(YEARS)) + " · Multiplication " + fmt(MODES.mult.count(YEARS)) + " · Movement " + fmt(MODES.move.count(YEARS)) + ". P2P exists to spark movements.";
+      capT.textContent = "Addition " + fmt(MODES.add.count(YEARS)) + " · Multiplication " + fmt(MODES.mult.count(YEARS)) + " · Movement " + fmt(MODES.move.count(YEARS)) + ". P2P exists to fuel movements.";
       return;
     }
     var c = CAPS[mode], y = year; while (y > 1 && !c[y]) y--;
