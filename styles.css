@@ -672,3 +672,5 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fund-card p{margin:0;color:var(--ink)}
 @media (max-width:720px){.fund-card{grid-template-columns:1fr}}
 .mena-band .eyebrow{color:var(--orange-soft);margin-bottom:10px}
+.level{grid-template-columns:minmax(220px,300px) 56px 1fr auto}.level .level-btn{padding:11px 20px;min-height:42px;font-size:15px;white-space:nowrap}
+@media (max-width:760px){.level{grid-template-columns:56px 1fr}.level .level-btn{grid-column:1 / -1;justify-self:start}}
