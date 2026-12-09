@@ -665,3 +665,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prose ul.loc-list li{margin:0;font-size:15.5px}
 .prose ul.loc-list li::before{display:none}
 .fund-note{margin:-4px 0 14px;padding:10px 14px;border-radius:10px;background:var(--orange-wash);border:1px solid var(--orange-soft)}
+
+/* designated fund card (Give page) and MENA band (home, appears when the match ends) */
+.fund-card{margin-top:22px;padding:26px 30px;border-radius:18px;background:#fff;border:1.5px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px 28px;align-items:center}
+.fund-card h3{margin:4px 0 6px;color:var(--teal);font-family:var(--display);font-size:22px}
+.fund-card p{margin:0;color:var(--ink)}
+@media (max-width:720px){.fund-card{grid-template-columns:1fr}}
+.mena-band .eyebrow{color:var(--orange-soft);margin-bottom:10px}
