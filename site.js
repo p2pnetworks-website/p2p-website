@@ -3,7 +3,8 @@
 var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab546d11&locationId=87f72361-3151-468e-bdd4-c25bbc86a2bc&fundId=8c6e1f40-35fa-4193-9dde-ef34cabafb3c";
 /* Designated Tithe.ly funds. A link to donate.html?fund=<key>#give opens the giving form with that fund selected. */
 var P2P_FUNDS = {
-  mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" }
+  mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" },
+  trips: { id: "d94e35b4-96be-42c8-9416-c03971ed3bd8", label: "Teaching Trips" }
 };
 /* amount is in dollars; Tithe.ly takes cents (amount=2500 is $25.00) */
 function p2pGiveUrl(key, amount) {
