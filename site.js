@@ -148,7 +148,12 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         head: "One program became twelve",
         body: "Will Aviles asked P2P to start a program in his hometown. In about 18 months he launched 11 more, each with 60 to 70 pastors and leaders, taught by instructors he raised up from the graduates. He now serves as P2P's assistant Latin America coordinator.",
         quote: "", by: "",
-        bridge: "Leaders like Will turn one program into a regional movement." }
+        bridge: "Leaders like Will turn one program into a regional movement." },
+      { id: "bernardo", name: "Bernardo", place: "Colombia", source: "December 2026 report", img: "images/bernardo-cohort.jpg", pos: "56% center",
+        head: "From six groups to sixteen, and across the border",
+        body: "Coordinators Bernardo and Mildred Gonz\u00e1lez are committed to one thing: multiplication. With six P2P cohorts already running from Cartagena to Cali, including one in an indigenous community, they are launching new programs across Colombia in 2027, from Barranquilla to the Amazon region, plus a women's group in Medell\u00edn. Through one pastor's network, three more schools are on the way. And they aren't stopping at the border: their next incubator is in Venezuela.",
+        quote: "", by: "",
+        bridge: "Coordinators like Bernardo and Mildred turn one program into a movement. Your gift fuels the next sixteen." }
     ];
     var gifts = [
       { id: "g25", amt: "$25", dbl: "$50", label: "Training resources for a pastor",
