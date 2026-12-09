@@ -655,3 +655,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .covenant p{margin:0 0 14px}
 .covenant .btn{margin-top:6px}
 .beliefs-h{margin-top:46px;color:var(--teal)}
+#mapCard .links .btn{white-space:normal;text-align:center;line-height:1.3}
+
+/* locations: country list */
+.loc-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.loc-list li{padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;line-height:1.55}
+.loc-list li b{display:block;color:var(--teal);font-family:var(--display);font-size:17px;margin-bottom:2px}
+.prose ul.loc-list{padding-left:0;margin-left:0;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.prose ul.loc-list li{margin:0;font-size:15.5px}
+.prose ul.loc-list li::before{display:none}
