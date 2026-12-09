@@ -134,7 +134,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         body: "Edward was one of dozens of pastors from Uganda, Sudan and South Sudan who traveled for days to the Kampala cohort, some from refugee camps. One busload overturned on the way; they crawled out and kept coming. Every pastor went home with a backpack of books they could never buy on their own.",
         quote: "I came with dark glasses on my eyes, but now they are clear.", by: "Edward, Kampala cohort",
         bridge: "Pastors like Edward are on a waiting list for the next conference in Uganda." },
-      { id: "manuel", name: "Manuel", place: "El Salvador", source: "Spring 2026 report", img: WP + "3-1200x675.png", fallback: "images/cohort.jpg",
+      { id: "manuel", name: "Manuel", place: "El Salvador", source: "Spring 2026 report", img: "images/manuel.jpg", pos: "center 58%",
         head: "From a stagnant church to five church plants",
         body: "Manuel Pacheco was one of five pastors in P2P's very first class in San Salvador. His church was inward and lifeless. He trained his congregation with P2P, and today they run ministries across their community, have planted five churches with more on the way, and Manuel helps launch P2P in other countries.",
         quote: "", by: "",
@@ -188,6 +188,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       [].forEach.call(chipsEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === s.id ? "true" : "false"); });
       [].forEach.call(giftEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === g.id ? "true" : "false"); });
       document.getElementById("storyPhoto").style.backgroundImage = "url(" + s.img + ")" + (s.img.indexOf("images/") === 0 ? "" : ", url(" + s.fallback + ")");
+      document.getElementById("storyPhoto").style.backgroundPosition = s.pos || "";
       document.getElementById("storyPlace").textContent = s.place;
       document.getElementById("storyMeta").textContent = s.place + " · " + s.source;
       document.getElementById("storyHead").textContent = s.head;
