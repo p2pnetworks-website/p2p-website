@@ -5,9 +5,17 @@ var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab
 var P2P_FUNDS = {
   mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" }
 };
-function p2pGiveUrl(key) {
-  var f = P2P_FUNDS[key];
-  return f ? P2P_GIVE_URL.replace(/fundId=[^&]+/, "fundId=" + f.id) : P2P_GIVE_URL;
+/* amount is in dollars; Tithe.ly takes cents (amount=2500 is $25.00) */
+function p2pGiveUrl(key, amount) {
+  var f = P2P_FUNDS[key], u = f ? P2P_GIVE_URL.replace(/fundId=[^&]+/, "fundId=" + f.id) : P2P_GIVE_URL;
+  if (amount > 0) u += "&amount=" + Math.round(amount * 100);
+  return u;
+}
+/* site link for a gift: donate.html?fund=…&amount=…#give on the live site, Tithe.ly directly in previews */
+function p2pGiveLink(key, amount) {
+  if (!P2P_LIVE) return p2pGiveUrl(key, amount);
+  var q = []; if (P2P_FUNDS[key]) q.push("fund=" + key); if (amount > 0) q.push("amount=" + amount);
+  return "donate.html" + (q.length ? "?" + q.join("&") : "") + "#give";
 }
 /* Christmas / Shepherd's Gift giving link. Used by match buttons until the match ends. Leave "" to use the general link. */
 var P2P_CHRISTMAS_GIVE_URL = "";
@@ -70,17 +78,29 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     else { a.href = P2P_GIVE_URL; a.target = "_blank"; a.rel = "noopener"; }
   });
   var fundKey = (location.search.match(/[?&]fund=([a-z]+)/) || [])[1];
+  var giveAmt = +((location.search.match(/[?&]amount=(\d+)/) || [])[1] || 0);
+  /* links to donate.html?fund=…&amount=… : straight to Tithe.ly in previews; on the Give page, reload the form in place */
+  [].forEach.call(document.querySelectorAll('a[href^="donate.html?"]'), function (a) {
+    var h = a.getAttribute("href"), k = (h.match(/fund=([a-z]+)/) || [])[1], am = +((h.match(/amount=(\d+)/) || [])[1] || 0);
+    if (!P2P_LIVE) { a.href = p2pGiveUrl(k, am); a.target = "_blank"; a.rel = "noopener"; return; }
+    if (onGivePage) a.addEventListener("click", function (e) {
+      var fr = document.querySelector("#giveEmbed iframe"); if (!fr) return;
+      e.preventDefault(); fr.src = p2pGiveUrl(k, am);
+      try { history.replaceState(null, "", h); } catch (x) {}
+      document.getElementById("give").scrollIntoView({ behavior: "smooth" });
+    });
+  });
   if (onGivePage && P2P_FUNDS[fundKey]) {
     var gh = document.getElementById("give-h");
     if (gh) gh.insertAdjacentHTML("afterend", '<p class="fund-note">Your gift will go to the <b>' + P2P_FUNDS[fundKey].label + '</b> fund.</p>');
   }
   if (onGivePage && P2P_LIVE) {
     var gf = document.createElement("iframe");
-    gf.src = p2pGiveUrl(fundKey); gf.title = "Give to Pastor to Pastor Training Networks";
+    gf.src = p2pGiveUrl(fundKey, giveAmt); gf.title = "Give to Pastor to Pastor Training Networks";
     gf.setAttribute("allow", "payment"); gf.loading = "lazy";
     var box = document.getElementById("giveEmbed"); box.innerHTML = ""; box.appendChild(gf);
     var fb = document.createElement("p"); fb.className = "fine";
-    fb.innerHTML = 'Form not showing? <a href="' + p2pGiveUrl(fundKey) + '" target="_blank" rel="noopener">Open it in a new tab</a>.';
+    fb.innerHTML = 'Form not showing? <a href="' + p2pGiveUrl(fundKey, giveAmt) + '" target="_blank" rel="noopener">Open it in a new tab</a>.';
     box.parentNode.appendChild(fb);
   }
   /* partner page: #church or #teach preselects the matching box */
@@ -177,12 +197,13 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         var c = document.createElement("cite"); c.textContent = s.by; q.appendChild(c);
         q.hidden = false;
       } else { q.hidden = true; }
-      document.getElementById("impactAmt").textContent = "Your " + g.amt + " becomes " + g.dbl;
+      document.getElementById("impactAmt").textContent = P2P_MATCH_ON ? "Your " + g.amt + " becomes " + g.dbl : "Your " + g.amt + " gift";
       document.getElementById("impactWhat").textContent = g.what;
       document.getElementById("impactBridge").textContent = s.bridge;
       var btn = document.getElementById("impactBtn");
       btn.textContent = "Give " + g.amt;
-      btn.href = DONATE;
+      btn.href = p2pGiveLink(null, +g.amt.replace(/[^\d]/g, ""));
+      if (!P2P_LIVE) { btn.target = "_blank"; btn.rel = "noopener"; }
       try { localStorage.setItem("p2pJourney2", JSON.stringify(state)); } catch (e) {}
     }
     render();
