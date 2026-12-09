@@ -14,3 +14,6 @@ Site rules:
 - No $300-per-pastor figure; no Baptist Faith and Message line.
 
 Hosting: Netlify team "Pastor to Pastor Training Networks" (project p2pwebtest). Every pull request gets a free Deploy Preview; merging to main publishes (15 credits per production deploy), so changes are batched.
+
+## Launch checklist (domain switch)
+- Change the share image back to the real domain: replace `https://p2pwebtest.netlify.app/images/share.jpg` with `https://www.p2pnetworks.org/images/share.jpg` in every page (it points at the test site only until p2pnetworks.org is live).
