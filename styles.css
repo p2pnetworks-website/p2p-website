@@ -648,3 +648,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sms-ok .sms-legal{font-size:12.5px;line-height:1.5;color:var(--muted)}
 .sms-ok .sms-legal a{color:var(--teal);text-decoration:underline}
 .hero h1 span{display:block}
+
+/* beliefs: statement of faith callout */
+.covenant{margin:34px 0 10px;padding:30px 32px;border-radius:18px;background:var(--orange-wash);border:1.5px solid var(--orange-soft)}
+.covenant h2{margin:4px 0 12px;color:var(--teal)}
+.covenant p{margin:0 0 14px}
+.covenant .btn{margin-top:6px}
+.beliefs-h{margin-top:46px;color:var(--teal)}
