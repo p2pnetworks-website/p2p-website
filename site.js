@@ -439,7 +439,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       h += "</div>";
     }
     var place = c.short || c.name.replace(/ \(.*\)/, "");
-    h += '<div class="links"><a class="btn btn-orange" href="' + DONATE + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (soon ? "Help launch training in " + esc(place) : "Train a pastor in " + esc(place)) + "</a>";
+    h += '<div class="links"><a class="btn btn-orange" href="' + DONATE + '"' + (P2P_LIVE ? "" : ' target="_blank" rel="noopener"') + '>' + (c.cta ? esc(c.cta) : soon ? "Help launch training in " + esc(place) : "Train a pastor in " + esc(place)) + "</a>";
     if (c.jp) h += '<a class="jp" href="https://joshuaproject.net/countries/' + c.jp + '" target="_blank" rel="noopener">See ' + esc(c.name) + " on Joshua Project →</a>";
     h += "</div>";
     card.innerHTML = h;
