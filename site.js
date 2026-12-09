@@ -139,7 +139,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         body: "Manuel Pacheco was one of five pastors in P2P's very first class in San Salvador. His church was inward and lifeless. He trained his congregation with P2P, and today they run ministries across their community, have planted five churches with more on the way, and Manuel helps launch P2P in other countries.",
         quote: "", by: "",
         bridge: "Manuel's story started with one class. The next Manuel is sitting in a cohort today." },
-      { id: "osmund", name: "Osmund", place: "Honduras", source: "Spring 2026 report", img: WP + "P2p-fotos-1-scaled.png", fallback: "images/books.jpg",
+      { id: "osmund", name: "Osmund", place: "Honduras", source: "Spring 2026 report", img: "images/osmund.jpg", pos: "8% center",
         head: "Three churches among an unreached people",
         body: "After taking P2P's missions course, Pastor Osmund of Horconcitos trained his own church members. Together they went into the mountains and started three churches among an unreached people group, something no one in his denomination had done in 30 years.",
         quote: "None of us in our denomination has ever started a church.", by: "Pastor Osmund, Horconcitos",
