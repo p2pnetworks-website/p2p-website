@@ -271,13 +271,14 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       }
     });
   }
-  function toEmail(v, subject) {
-    var body = {}; Object.keys(v).forEach(function (k) { if (k !== "_honey") body[k] = v[k]; });
-    body._subject = subject || body._subject || "New message from the P2P website";
-    body._template = "table"; body._captcha = "false";
-    return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(P2P_FORM_EMAIL), {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body)
-    }).then(function (r) { if (!r.ok) throw new Error(r.status); });
+  /* Website forms are received by Netlify Forms (see Netlify > Forms); Netlify emails each submission to the addresses set there. */
+  function toEmail(v, subject, form) {
+    var p = new URLSearchParams();
+    p.append("form-name", (form && form.getAttribute("name")) || "p2p-contact");
+    Object.keys(v).forEach(function (k) { p.append(k, Array.isArray(v[k]) ? v[k].join(", ") : v[k]); });
+    if (subject) p.append("subject", subject);
+    return fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: p.toString() })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
   [].forEach.call(document.querySelectorAll("div[data-form]"), function (wrap) {
     var form = wrap.querySelector("form");
@@ -324,15 +325,15 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       var jobs = [];
       if (wrap.hasAttribute("data-mailchimp")) {
         /* Until Mailchimp is connected, sign-ups are emailed instead so none are lost. */
-        jobs.push(P2P_MAILCHIMP_URL ? toMailchimp(v, wrap.dataset.source) : toEmail(v, "New updates & prayer sign-up from the website"));
+        jobs.push(P2P_MAILCHIMP_URL ? toMailchimp(v, wrap.dataset.source) : toEmail(v, "New updates & prayer sign-up from the website", form));
       }
       if (wrap.dataset.endpoint === "email") {
-        jobs.push(toEmail(v, form.elements._subject && form.elements._subject.value));
+        jobs.push(toEmail(v, form.elements._subject && form.elements._subject.value, form));
         if (v.updates && P2P_MAILCHIMP_URL) jobs.push(toMailchimp(v, wrap.dataset.source).catch(function () {}));
       }
       Promise.all(jobs).then(done).catch(function () {
         btn.disabled = false; btn.textContent = label;
-        err.textContent = "That didn't go through. Check your connection and try again, or email info@p2pnetworks.org.";
+        err.textContent = "That didn't go through. Check your connection and try again, or email tad@p2pnetworks.org.";
         err.hidden = false;
       });
     });

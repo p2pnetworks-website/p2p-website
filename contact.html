@@ -39,7 +39,7 @@
 <main id="main" class="content"><div class="wrap layout">
   <div class="prose">
     <div class="form-card" data-form data-endpoint="email" data-source="Contact form" id="contact-form">
-      <form class="form" name="p2p-contact" novalidate data-required="first_name,last_name,email,message" data-email="email">
+      <form class="form" name="p2p-contact" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="first_name,last_name,email,message" data-email="email"><input type="hidden" name="form-name" value="p2p-contact">
         <input type="hidden" name="_subject" value="New contact message from the P2P website">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="row2"><label class="field" for="c-first">First name<input id="c-first" name="first_name" autocomplete="given-name"></label>
