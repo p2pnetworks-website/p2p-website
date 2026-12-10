@@ -4,7 +4,8 @@ var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab
 /* Designated Tithe.ly funds. A link to donate.html?fund=<key>#give opens the giving form with that fund selected. */
 var P2P_FUNDS = {
   mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" },
-  trips: { id: "d94e35b4-96be-42c8-9416-c03971ed3bd8", label: "Teaching Trips" }
+  trips: { id: "d94e35b4-96be-42c8-9416-c03971ed3bd8", label: "Teaching Trips" },
+  advent: { id: "4c8f4551-317c-44b3-9b73-c972ee5bced5", label: "Shepherd\u2019s Gift (Christmas match)" }
 };
 /* amount is in dollars; Tithe.ly takes cents (amount=2500 is $25.00) */
 function p2pGiveUrl(key, amount) {
@@ -65,9 +66,13 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   if (hdr && new Date() <= P2P_MATCH_ENDS && !document.querySelector(".match-bar")) {
     var bar = document.createElement("div");
     bar.className = "match-bar";
-    bar.innerHTML = '<div class="wrap"><span class="lbl">The Shepherd\u2019s Gift</span><span>Every Christmas gift is doubled by a $50,000 match.</span><a href="donate.html">Double your gift \u2192</a></div>';
+    bar.innerHTML = '<div class="wrap"><span class="lbl">The Shepherd\u2019s Gift</span><span>Every Christmas gift is doubled by a $50,000 match.</span><a href="donate.html?fund=advent&amount=25#give">Double your gift \u2192</a></div>';
     hdr.parentNode.insertBefore(bar, hdr);
   }
+  /* during the match, the gift-level buttons on the Give page (which show the doubled amounts) go to the Christmas fund */
+  if (P2P_MATCH_ON) [].forEach.call(document.querySelectorAll(".level-btn"), function (a) {
+    a.setAttribute("href", a.getAttribute("href").replace("donate.html?", "donate.html?fund=advent&"));
+  });
   /* Give buttons in the header and footer open the Ways to Give page; "give online" links use P2P_GIVE_URL */
   /* Every giving link goes to the general Tithe.ly form; givers pick the fund there.
      On the live site the form is embedded on the Give page (donate.html#give), so givers stay on p2pnetworks.org.
@@ -213,7 +218,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       document.getElementById("impactBridge").textContent = s.bridge;
       var btn = document.getElementById("impactBtn");
       btn.textContent = "Give " + g.amt;
-      btn.href = p2pGiveLink(null, +g.amt.replace(/[^\d]/g, ""));
+      btn.href = p2pGiveLink(P2P_MATCH_ON ? "advent" : null, +g.amt.replace(/[^\d]/g, ""));
       if (!P2P_LIVE) { btn.target = "_blank"; btn.rel = "noopener"; }
       try { localStorage.setItem("p2pJourney2", JSON.stringify(state)); } catch (e) {}
     }
