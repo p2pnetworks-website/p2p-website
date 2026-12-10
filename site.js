@@ -121,7 +121,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   /* ---------- giving journey ---------- */
   var chipsEl = document.getElementById("storyChips");
   if (chipsEl) {
-    var WP = "https://www.p2pnetworks.org/wp-content/uploads/";
+    var WP = "/wp-content/uploads/";
     var DONATE = P2P_LIVE ? "donate.html#give" : p2pChristmasUrl();
     var stories = [
       { id: "haiti", name: "Bazner", place: "Haiti", source: "Spring 2026 report", img: "images/haiti-graduates.jpg",
