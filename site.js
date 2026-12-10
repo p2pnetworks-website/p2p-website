@@ -73,7 +73,10 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
      On the live site the form is embedded on the Give page (donate.html#give), so givers stay on p2pnetworks.org.
      In the claude.ai preview, outside forms can't be embedded, so links open Tithe.ly in a new tab. */
   var onGivePage = !!document.getElementById("giveEmbed");
-  [].forEach.call(document.querySelectorAll('a[href*="p2pnetworks.org/donate"], a[href="donate.html"]'), function (a) {
+  /* plain links to the Give page (written as donate.html, /donate or the old /donate/ address) */
+  [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
+    var h = a.getAttribute("href");
+    if (!/^(https?:\/\/(www\.)?p2pnetworks\.org)?\/?donate(\.html|\/)?(#.*)?$/.test(h)) return;
     if (a.closest("#giveEmbed")) { a.href = P2P_GIVE_URL; return; }
     if (P2P_LIVE) { a.href = onGivePage ? "#give" : "donate.html#give"; a.removeAttribute("target"); a.removeAttribute("rel"); }
     else { a.href = P2P_GIVE_URL; a.target = "_blank"; a.rel = "noopener"; }
@@ -81,7 +84,8 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   var fundKey = (location.search.match(/[?&]fund=([a-z]+)/) || [])[1];
   var giveAmt = +((location.search.match(/[?&]amount=(\d+)/) || [])[1] || 0);
   /* links to donate.html?fund=…&amount=… : straight to Tithe.ly in previews; on the Give page, reload the form in place */
-  [].forEach.call(document.querySelectorAll('a[href^="donate.html?"]'), function (a) {
+  [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
+    if (!/^\/?donate(\.html)?\?/.test(a.getAttribute("href"))) return;
     var h = a.getAttribute("href"), k = (h.match(/fund=([a-z]+)/) || [])[1], am = +((h.match(/amount=(\d+)/) || [])[1] || 0);
     if (!P2P_LIVE) { a.href = p2pGiveUrl(k, am); a.target = "_blank"; a.rel = "noopener"; return; }
     if (onGivePage) a.addEventListener("click", function (e) {

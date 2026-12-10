@@ -2,3 +2,8 @@
 [build]
   publish = "."
   command = ""
+
+# Keep links exactly as written (no automatic "pretty URL" rewriting), so the
+# giving links and their scripts behave the same on every page.
+[build.processing.html]
+  pretty_urls = false
