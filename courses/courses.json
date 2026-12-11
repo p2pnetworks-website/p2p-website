@@ -114,5 +114,35 @@
    "Church Planting",
    "Contextualization"
   ]
+ },
+ {
+  "slug": "pastoral-ministry",
+  "title": "Pastoral Ministry",
+  "group": "Principle",
+  "sub": "Shepherding, Care and Leadership",
+  "short": "The biblical model of pastoral leadership: character, calling, caring for people, developing leaders and staying spiritually healthy.",
+  "about": [
+   "The Pastoral Ministry course equips pastors and Christian leaders with a biblical understanding of leadership within the church and the character required for faithful ministry. The course examines the spiritual, relational, and organizational responsibilities of pastors as they shepherd God’s people and guide the church in fulfilling its mission.",
+   "Participants explore the biblical model of leadership demonstrated by Jesus Christ and the apostles, emphasizing servant leadership, spiritual integrity, and faithful stewardship of ministry responsibilities. The course also addresses practical aspects of pastoral ministry, including guiding the church, developing leaders, caring for people, and maintaining personal spiritual health while serving in leadership."
+  ],
+  "goals": [
+   "Understand the biblical model of pastoral leadership",
+   "Identify the character qualities necessary for faithful spiritual leadership",
+   "Explain the responsibilities of pastors in shepherding and guiding the church",
+   "Develop strategies for mentoring and developing future leaders",
+   "Apply biblical leadership principles to the practical challenges of pastoral ministry"
+  ],
+  "sessions": [
+   "What Is Ministry?",
+   "The Biblical Nature of Pastoral Leadership",
+   "Ministry Qualifications",
+   "Ministry Calling",
+   "Relationships with God and Yourself",
+   "Relationships with Family and Church",
+   "Spiritual Leadership",
+   "Vision and Communication",
+   "Conflict and Difficult People",
+   "Things to Remember"
+  ]
  }
 ]
