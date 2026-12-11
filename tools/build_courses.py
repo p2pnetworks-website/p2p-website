@@ -70,7 +70,7 @@ for g, label in [("Theological", "Theological courses"), ("Principle", "Principl
 lib_body = f'''<div class="wrap">
   <div class="lib-intro">
     <p class="big">These are the courses P2P teaches pastors on the field, with more being added as they are updated. Each course is twelve teaching hours, usually taught as a two-day intensive, and course materials are freely given and may be copied for training pastors.</p>
-    <p>Each course comes with a complete teaching suite: a coursebook, a student guide, discussion guides, assignments, an exam and slides. Download the student materials below, or <a href="#request">request the instructor materials</a> if you are teaching a course.</p>
+    <p>Each course comes with a complete teaching suite: a coursebook, a student guide, discussion guides, assignments, an exam and slides. Open any course to download the student materials free, or to request the instructor materials if you are teaching it.</p>
   </div>
 {cards}
 </div>'''
@@ -107,7 +107,7 @@ def request_block(course_title=""):
   </div>
 </section>'''
 
-lib = open("courses.html").read().replace("__REQUEST__", request_block())
+lib = open("courses.html").read().replace("__REQUEST__", "")
 open("courses.html", "w").write(lib)
 
 for c in COURSES:
