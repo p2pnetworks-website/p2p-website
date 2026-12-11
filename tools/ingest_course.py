@@ -1,0 +1,47 @@
+"""Add a course from its resource-suite files.
+python3 tools/ingest_course.py <uploads dir> <file prefix> <slug> "<Title>" <Theological|Principle>
+Copies the public PDFs + cover into courses/<slug>/ and adds the course to courses/courses.json
+(purpose, objectives, sessions and subtitle are read from the Synopsis, Student Guide and Resource Suite)."""
+import sys, os, re, json, glob, shutil, subprocess
+from PIL import Image
+up, prefix, slug, title, group = sys.argv[1:6]
+files = glob.glob(os.path.join(up, f"*{prefix}*"))
+def find(*keys, ext=".pdf"):
+    for f in files:
+        n = os.path.basename(f).lower().replace(" ", "_")
+        if f.endswith(ext) and any(k in n for k in keys): return f
+    raise SystemExit(f"missing {keys}")
+src = {"synopsis": find("synopsis"), "student-guide": find("student_guide"), "coursebook": find("2027"),
+       "discussion-guides": find("peer_discussion"), "assignments": find("assignments"), "suite": find("resource_suite")}
+txt = lambda f, a="": subprocess.run(["pdftotext"] + (a.split() if a else []) + [f, "-"], capture_output=True, text=True).stdout
+d = f"courses/{slug}"; os.makedirs(d, exist_ok=True)
+for k in ["synopsis", "student-guide", "coursebook", "discussion-guides", "assignments"]:
+    shutil.copy(src[k], f"{d}/{slug}-{k}.pdf")
+subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "110", "-png", "-singlefile", src["suite"], f"/tmp/{slug}-cover"], check=True)
+im = Image.open(f"/tmp/{slug}-cover.png").convert("RGB"); im.thumbnail((640, 1000), Image.LANCZOS); im.save(f"{d}/cover.jpg", quality=86)
+syn = txt(src["synopsis"])
+def section(a, b):
+    m = re.search(re.escape(a) + r"\s*(.*?)\s*" + re.escape(b), syn, re.S); return m.group(1) if m else ""
+lines = [l.rstrip() for l in section("Purpose of the Course", "Course Objectives").splitlines() if l.strip()]
+mx = max(len(l) for l in lines); paras, cur = [], []
+for l in lines:
+    cur.append(l.strip())
+    if l.endswith(".") and len(l) < mx * 0.8: paras.append(" ".join(cur)); cur = []
+if cur: paras.append(" ".join(cur))
+if len(paras) == 1 and len(paras[0]) > 450:  # split one long block at the sentence nearest the middle
+    sents = re.split(r"(?<=\.)\s", paras[0]); half = len(paras[0]) / 2; acc = 0
+    for i, x in enumerate(sents):
+        acc += len(x) + 1
+        if acc >= half: paras = [" ".join(sents[:i + 1]), " ".join(sents[i + 1:])]; break
+obj = section("By the end of this course, participants should be able to:", "Teaching Outcomes")
+goals = [re.sub(r"\s+", " ", g).strip().rstrip(".") for g in re.split(r"\n?\d\.\s", "\n" + obj) if g.strip()]
+sess = [m.group(1).strip() for m in re.finditer(r"^\s*\d{1,2}\s{2,}(\S.*?)\s*$", txt(src["student-guide"], "-f 2 -l 3 -layout"), re.M)]
+cover = [l.strip() for l in txt(src["suite"], "-l 1").splitlines() if l.strip()]
+sub = next((l for l in cover if not l.isupper() and "·" not in l), "")
+short = re.split(r"(?<=\.)\s", paras[0])[0]
+short = re.sub(r"^The .*? course (equips|gives|introduces|helps) pastors and (Christian|church) leaders (with |to )?", "", short)
+short = short[0].upper() + short[1:]
+data = json.load(open("courses/courses.json")) if os.path.exists("courses/courses.json") else []
+data = [c for c in data if c["slug"] != slug] + [dict(slug=slug, title=title, group=group, sub=sub, short=short, about=paras, goals=goals, sessions=sess)]
+json.dump(data, open("courses/courses.json", "w"), indent=1, ensure_ascii=False)
+print(json.dumps(data[-1], indent=1, ensure_ascii=False))

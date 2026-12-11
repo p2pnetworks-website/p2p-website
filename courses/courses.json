@@ -1,0 +1,118 @@
+[
+ {
+  "slug": "old-testament-survey",
+  "title": "Old Testament Survey",
+  "group": "Theological",
+  "sub": "From Creation to the Return",
+  "short": "The message, structure and themes of the Old Testament, from creation to the return from exile, and how it points to Christ.",
+  "about": [
+   "Old Testament Survey equips pastors and church leaders with a clear understanding of the message, structure and theological themes of the Old Testament. It shows how the Old Testament reveals God’s character, His covenant relationship with His people and the unfolding of His plan of redemption leading to the Messiah.",
+   "Pastors study the themes that shape the whole Old Testament, including the one true God, sin, righteousness, covenant, grace, faith and the promise of the Messiah, and trace Israel’s story through nine periods: creation, the patriarchs, the exodus, the conquest, the judges, the united kingdom, the divided kingdom, the exile and the return."
+  ],
+  "goals": [
+   "Understand the structure, historical setting and major periods of the Old Testament",
+   "Identify the key theological themes that run through it",
+   "Explain God’s covenant relationship with His people",
+   "See how the Old Testament anticipates and points to the Messiah",
+   "Teach and apply the Old Testament in pastoral ministry and discipleship"
+  ],
+  "sessions": [
+   "Why the Old Testament Matters",
+   "Sin, Righteousness and the Law",
+   "Grace, Faith, Covenant and the Messiah",
+   "The Creation Period",
+   "The Patriarchal Period",
+   "The Exodus Period",
+   "The Conquest and Judges Periods",
+   "The United Kingdom Period",
+   "The Divided Kingdom Period",
+   "The Exile and Return Periods"
+  ]
+ },
+ {
+  "slug": "hermeneutics",
+  "title": "Hermeneutics",
+  "group": "Theological",
+  "sub": "The Art and Science of Bible Interpretation",
+  "short": "How to read, interpret and apply the Bible accurately: context, genre, history and the unity of Scripture.",
+  "about": [
+   "Hermeneutics equips pastors and church leaders with the principles and skills to interpret the Bible accurately and responsibly. Because Scripture is the foundation for doctrine, teaching and ministry, pastors need to know how to read, interpret and apply the text faithfully.",
+   "The course introduces the principles of biblical interpretation and shows how context, literary genre, historical background and the unity of Scripture guide a right understanding of God’s Word. Pastors learn to avoid common errors and develop sound methods of study, so they can teach and preach the Bible clearly and faithfully."
+  ],
+  "goals": [
+   "Understand the foundational principles of biblical interpretation",
+   "Recognize the importance of historical, literary and cultural context",
+   "Identify common interpretive mistakes that lead to misuse of Scripture",
+   "Apply sound principles when studying and teaching the Bible",
+   "Explain and apply Scripture with confidence in pastoral ministry"
+  ],
+  "sessions": [
+   "Truth and the Bible",
+   "How to Approach Hermeneutics",
+   "The Task of Hermeneutics",
+   "The Tools of Hermeneutics",
+   "Terms and Concepts",
+   "The Principles of Hermeneutics",
+   "The Interpretive Process",
+   "The Biblical and Linguistic Context",
+   "The Historical-Cultural Context",
+   "The Theological Context",
+   "Application from the Bible"
+  ]
+ },
+ {
+  "slug": "new-testament-survey",
+  "title": "New Testament Survey",
+  "group": "Theological",
+  "sub": "The Story of Jesus and His Kingdom",
+  "short": "The life of Jesus, the growth of the early church and the teaching of the apostles, from the Gospels to Revelation.",
+  "about": [
+   "New Testament Survey gives pastors and church leaders a thorough understanding of the message, structure and theological themes of the New Testament. It follows the life and ministry of Jesus Christ, the growth of the early church and the teaching of the apostles.",
+   "Pastors examine the historical setting, structure and message of the Gospels, Acts, the letters and Revelation, and see how the New Testament fulfills God’s plan of redemption in Jesus Christ and lays the foundation for Christian doctrine, discipleship and church life."
+  ],
+  "goals": [
+   "Understand the historical background and structure of the New Testament",
+   "Explain the life, teaching and mission of Jesus in the Gospels",
+   "Describe the growth and mission of the early church in Acts",
+   "Identify the key theological themes of the New Testament letters",
+   "Apply New Testament teaching to pastoral ministry, discipleship and leadership"
+  ],
+  "sessions": [
+   "The Story Continues",
+   "The Church and the World Jesus Entered",
+   "How and Why the New Testament Was Written",
+   "Jesus’ Birth, Baptism and Temptation",
+   "The Kingdom of God",
+   "The Father, the Family and the Cross",
+   "The Four Gospels",
+   "Acts: The Early Church",
+   "The Early Letters",
+   "Leaders, Endurance and the Final Victory"
+  ]
+ },
+ {
+  "slug": "missions-and-church-planting",
+  "title": "Missions and Church Planting",
+  "group": "Principle",
+  "sub": "Sent, Planting, Multiplying",
+  "short": "The biblical mission of the church and the role of church planting in advancing the gospel, from the early church to today.",
+  "about": [
+   "The Missions and Church Planting course equips pastors and Christian leaders to understand the biblical mission of the church and the role of church planting in advancing the gospel. The course explores how God’s redemptive plan unfolds through the proclamation of the gospel and the establishment of local churches that disciple believers and extend the mission of Christ to new communities.",
+   "Participants examine the biblical foundations of missions, the example of the early church, and the strategies used throughout Christian history to spread the gospel. Special emphasis is placed on the importance of planting healthy churches, developing indigenous leadership, and creating ministries that can reproduce and expand the work of the gospel."
+  ],
+  "goals": [
+   "Understand the biblical basis for missions and the global mission of the church",
+   "Explain the role of church planting in fulfilling the Great Commission",
+   "Identify principles for establishing healthy, biblically grounded churches",
+   "Recognize the importance of developing local leadership within new churches",
+   "Develop strategies for evangelism, discipleship, and church multiplication within their ministry context"
+  ],
+  "sessions": [
+   "New Testament Missions",
+   "Timeless Mission Principles",
+   "The Mission Field",
+   "Church Planting",
+   "Contextualization"
+  ]
+ }
+]
