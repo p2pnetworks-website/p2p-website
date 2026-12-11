@@ -1,0 +1,139 @@
+"""Builds courses.html and one page per course from COURSES below.
+Run from the repo root: python3 tools/build_courses.py
+Each available course has its files in courses/<slug>/ (cover.jpg + public PDFs)."""
+import html, os, re
+E = html.escape
+BASE = "https://www.p2pnetworks.org/"
+
+PUBLIC = [  # key, label, what it is
+  ("coursebook", "Coursebook", "The full course text, 2027 edition"),
+  ("student-guide", "Student Guide", "Big ideas, key verses and room for notes, session by session"),
+  ("synopsis", "Course Synopsis", "Purpose, objectives, outcomes and how the course is taught"),
+  ("discussion-guides", "Peer Discussion Guides", "Four mentor-led guides for groups of 5 to 8 pastors"),
+  ("assignments", "Student Assignments", "Two written or oral assignments that apply the course"),
+]
+INSTRUCTOR = ["Master Teaching Guide for presenters", "Teaching slides (PowerPoint and PDF)",
+              "Course exam and answer key", "The complete Resource Suite in one file"]
+
+import json
+COURSES = json.load(open("courses/courses.json"))
+COURSES.sort(key=lambda c: c["title"])
+ORDER = {"Theological": ["Theology of God","Theology of Salvation","Theology of Church","Old Testament Survey","New Testament Survey","Hermeneutics"],
+        "Principle": ["Missions and Church Planting","Discipleship","Evangelism","Preaching","Pastoral Ministry","Applied Church History"]}
+
+tpl = open("values.html").read()
+head_end = tpl.index("</head>")
+hdr_start = tpl.index("<body>")
+hdr_end = tpl.index('<section class="page-hero')
+foot_start = tpl.index('<section class="signup-band')
+
+def head(title, desc, url):
+    h = tpl[:head_end]
+    h = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", h)
+    h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1)+E(desc), h)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1)+E(title), h)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1)+E(desc), h)
+    h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1)+BASE+url, h)
+    h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1)+BASE+url, h)
+    return h
+
+def page(title, desc, url, crumb, h1, lede, body, bg="images/books.jpg"):
+    hero = f'''<section class="page-hero on-dark">
+  <div class="bg" style="background-image:url({bg})" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div>
+    <h1>{h1}</h1>
+    <svg class="swash" viewBox="0 0 220 14" aria-hidden="true"><path d="M3 10 C 60 2, 150 2, 217 8" stroke="#e8701a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <p class="lede">{lede}</p>
+  </div>
+</section>
+'''
+    return head(title, desc, url) + tpl[head_end:hdr_end] + hero + '<main id="main" class="content course-page">\n' + body + '\n</main>\n' + tpl[foot_start:]
+
+def size(p):
+    b = os.path.getsize(p); return f"{b/1048576:.1f} MB" if b > 1048576 else f"{round(b/1024)} KB"
+
+# ---------- library ----------
+avail = {c["title"]: c for c in COURSES}
+cards = ""
+for g, label in [("Theological", "Theological courses"), ("Principle", "Principle courses")]:
+    names = [n for n in ORDER[g] if n in avail] + sorted(c["title"] for c in COURSES if c["group"] == g and c["title"] not in ORDER[g])
+    if not names: continue
+    cards += f'<h2 class="lib-h">{label}</h2>\n<div class="course-grid">\n'
+    for n in names:
+        c = avail.get(n)
+        if c:
+            cards += f'''<a class="course-card" href="course-{c["slug"]}.html"><img src="courses/{c["slug"]}/cover.jpg" alt="{E(c["title"])} course cover" width="640" height="828" loading="lazy"><div class="cc-body"><h3>{E(c["title"])}</h3><p>{E(c["short"])}</p><span class="cc-link">View course &amp; downloads →</span></div></a>\n'''
+        else:
+            cards += f'<div class="course-card soon"><div class="cc-ph"><span>{E(n)}</span></div><div class="cc-body"><h3>{E(n)}</h3><p class="cc-soon">Coming soon</p></div></div>\n'
+    cards += '</div>\n'
+lib_body = f'''<div class="wrap">
+  <div class="lib-intro">
+    <p class="big">These are the courses P2P teaches pastors on the field, with more being added as they are updated. Each course is twelve teaching hours, usually taught as a two-day intensive, and course materials are freely given and may be copied for training pastors.</p>
+    <p>Each course comes with a complete teaching suite: a coursebook, a student guide, discussion guides, assignments, an exam and slides. Open any course to download the student materials free, or to request the instructor materials if you are teaching it.</p>
+  </div>
+{cards}
+</div>'''
+open("courses.html", "w").write(page("Course Library: Free Pastor Training Courses | Pastor to Pastor",
+  "The twelve courses Pastor to Pastor Training Networks teaches pastors around the world. Free coursebooks, student guides and discussion guides for churches and training networks.",
+  "courses.html", "Resources", "Course Library", "Free, Bible-centered courses for training pastors and church leaders.", lib_body + REQUEST if False else lib_body + "\n__REQUEST__"))
+
+# ---------- course pages ----------
+def request_block(course_title=""):
+    opt = "".join(f'<option{" selected" if c["title"]==course_title else ""}>{E(c["title"])}</option>' for c in COURSES)
+    return f'''<section class="course-request" id="request">
+  <div class="wrap">
+    <div class="cr-copy">
+      <div class="eyebrow">For instructors and training networks</div>
+      <h2>Request the instructor materials</h2>
+      <p>Teaching a course? We'll send the full instructor suite:</p>
+      <ul>{"".join(f"<li>{E(x)}</li>" for x in INSTRUCTOR)}</ul>
+    </div>
+    <div class="form-card" data-form data-endpoint="email" data-source="Course materials request">
+      <form class="form" name="course-request" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="first_name,last_name,email,course" data-email="email"><input type="hidden" name="form-name" value="course-request">
+        <input type="hidden" name="_subject" value="Course materials request from the website">
+        <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <div class="row2"><label class="field">First name<input name="first_name" autocomplete="given-name"></label><label class="field">Last name<input name="last_name" autocomplete="family-name"></label></div>
+        <label class="field">Email<input name="email" type="email" autocomplete="email"></label>
+        <div class="row2"><label class="field">Church or ministry <small>(optional)</small><input name="church" autocomplete="organization"></label><label class="field">Country <small>(optional)</small><input name="country" autocomplete="country-name"></label></div>
+        <label class="field">Course<select name="course">{opt}<option>Other / several courses</option></select></label>
+        <label class="field">Where and how will you teach it? <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" name="updates" value="yes"><span>Send me P2P updates and prayer needs</span></label>
+        <p class="err" role="alert" hidden></p>
+        <button class="btn btn-orange" type="submit">Request materials</button>
+      </form>
+      <div class="thanks" hidden><h2>Thank you.</h2><p>We'll email the instructor materials to you shortly.</p></div>
+    </div>
+  </div>
+</section>'''
+
+lib = open("courses.html").read().replace("__REQUEST__", "")
+open("courses.html", "w").write(lib)
+
+for c in COURSES:
+    s = c["slug"]; d = f"courses/{s}"
+    dl = "".join(f'<li><a href="{d}/{s}-{k}.pdf" download><span class="dl-ico" aria-hidden="true">PDF</span><span><b>{E(lab)}</b><small>{E(what)} · {size(f"{d}/{s}-{k}.pdf")}</small></span></a></li>' for k, lab, what in PUBLIC)
+    body = f'''<div class="wrap course-top">
+  <div class="course-cover"><img src="{d}/cover.jpg" alt="{E(c["title"])} course cover" width="640" height="828"></div>
+  <div class="course-info">
+    <div class="eyebrow">{E(c["group"])} course · {len(c["sessions"])} sessions · 12 teaching hours</div>
+    <h2>{E(c["title"])}: <i>{E(c["sub"])}</i></h2>
+    {"".join(f"<p>{E(p)}</p>" for p in c["about"])}
+    <div class="btn-row"><a class="btn btn-orange" href="#downloads">Free downloads</a><a class="btn btn-line-dark" href="#request">Request instructor materials</a></div>
+  </div>
+</div>
+<div class="wrap course-cols">
+  <div><h2>What pastors will learn</h2><ul class="ticks">{"".join(f"<li>{E(g)}</li>" for g in c["goals"])}</ul></div>
+  <div><h2>The {len(c["sessions"])} sessions</h2><ol class="sessions">{"".join(f"<li>{E(x)}</li>" for x in c["sessions"])}</ol></div>
+</div>
+<div class="wrap" id="downloads">
+  <h2>Free downloads</h2>
+  <p class="dl-note">Freely given for training pastors. Please feel free to print and copy them for your cohort.</p>
+  <ul class="dl-list">{dl}</ul>
+  <p class="dl-back"><a href="courses.html">← Back to the Course Library</a></p>
+</div>
+{request_block(c["title"])}'''
+    open(f"course-{s}.html", "w").write(page(f"{c['title']}: Free Course for Pastors | Pastor to Pastor",
+        c["short"] + " A free P2P course with coursebook, student guide and discussion guides.",
+        f"course-{s}.html", '<a href="courses.html">Course Library</a>', E(c["title"]), E(c["sub"]), body, bg="images/books.jpg"))
+print("built", len(COURSES), "courses")
