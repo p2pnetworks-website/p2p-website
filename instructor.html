@@ -44,7 +44,7 @@
     <h2>Apply to teach</h2>
     <p>If you meet these requirements and would like to teach through P2P, fill out the form. We'll ask for your résumé when we follow up.</p>
     <div class="form-card" data-form data-endpoint="email">
-      <form class="form" name="p2p-instructor" novalidate data-required="yourname,contactinfo,q2">
+      <form class="form" name="p2p-instructor" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="yourname,contactinfo,q2"><p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="form-name" value="p2p-instructor">
         <input type="hidden" name="_subject" value="New instructor application from the website">
         <div class="row2"><label class="field" for="i-name">Your name<input id="i-name" name="yourname" autocomplete="name"></label>
         <label class="field" for="i-contact">Contact information<small>Email and phone</small><input id="i-contact" name="contactinfo"></label></div>
