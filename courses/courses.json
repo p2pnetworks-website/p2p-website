@@ -207,5 +207,37 @@
    "The Benefits of Salvation",
    "Calvinism, Arminianism and the Spirit"
   ]
+ },
+ {
+  "slug": "theology-of-church",
+  "title": "Theology of Church",
+  "group": "Theological",
+  "sub": "The People of God, Gathered and Sent",
+  "short": "What the Bible teaches about the church and the last things: its purpose, leaders, government, gifts and ordinances, and the return of Christ.",
+  "about": [
+   "The Theology of Church course introduces pastors and church leaders to ecclesiology and the last things: the nature and purpose of the church, its pictures and leaders, church government, spiritual gifts, worship and the ordinances, the return of Christ, judgment, heaven and hell, and angels and demons.",
+   "The course aims to help pastors love and lead Christ’s church as servants, keeping Christ as its head, and to treat sincere differences among believers with humility and respect."
+  ],
+  "goals": [
+   "Define the church and distinguish the local and universal church",
+   "Describe the church’s relationships to God, one another and the world",
+   "Explain biblical church leadership and the main forms of church government",
+   "Explain the purpose of spiritual gifts and evaluate controversial gifts",
+   "Describe the nature of worship and the meaning of baptism and the Lord’s Supper",
+   "Explain the return of Christ and compare the four views of the millennium",
+   "Describe the judgment, heaven and hell, and the work of angels and demons"
+  ],
+  "sessions": [
+   "What Is the Church?",
+   "The Church’s Purpose: God and One Another",
+   "The Church’s Purpose: Sent into the World",
+   "Pictures of the Church and Its Leaders",
+   "How the Church Is Governed",
+   "Spiritual Gifts",
+   "Worship and the Ordinances",
+   "Jesus Will Return",
+   "Judgment, Heaven and Hell",
+   "Angels, Demons and Satan"
+  ]
  }
 ]
