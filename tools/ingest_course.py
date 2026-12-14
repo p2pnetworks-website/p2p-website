@@ -37,7 +37,10 @@ obj = section("By the end of this course, participants should be able to:", "Tea
 goals = [re.sub(r"\s+", " ", g).strip().rstrip(".") for g in re.split(r"\n?\d\.\s", "\n" + obj) if g.strip()]
 sess = [m.group(1).strip() for m in re.finditer(r"^\s*\d{1,2}\s{2,}(\S.*?)\s*$", txt(src["student-guide"], "-f 2 -l 3 -layout"), re.M)]
 cover = [l.strip() for l in txt(src["suite"], "-l 1").splitlines() if l.strip()]
-sub = next((l for l in cover if not l.isupper() and "·" not in l), "")
+i = next((k for k, l in enumerate(cover) if not l.isupper() and "·" not in l), None)
+sub = "" if i is None else cover[i]
+while i is not None and sub.endswith(",") and i + 1 < len(cover): i += 1; sub += " " + cover[i]
+sub = re.sub(r",\s+and\s+", " and ", sub).title().replace(" And ", " and ").replace(" Of ", " of ").replace("’S", "’s")
 short = re.split(r"(?<=\.)\s", paras[0])[0]
 short = re.sub(r"^The .*? course (equips|gives|introduces|helps) pastors and (Christian|church) leaders (with |to )?", "", short)
 short = short[0].upper() + short[1:]

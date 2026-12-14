@@ -34,6 +34,8 @@ var P2P_MAILCHIMP_TAGS = {};
 /* Mailchimp tag ID for "Website", added to everyone who signs up through the site.
    (Mailchimp shows it in the embedded form code as <input type="hidden" name="tags" value="1234567">.) */
 var P2P_MAILCHIMP_SITE_TAG = "24266791";
+/* Extra Mailchimp tag ID per website form (keyed by the form's data-source), e.g. course requests get "Course Request". */
+var P2P_MAILCHIMP_FORM_TAGS = { "Course materials request": "" };
 /* Merge tag of the audience's existing "Signup source" text field. Website sign-ups fill it with "Website: <form name>". */
 var P2P_MAILCHIMP_SOURCE_FIELD = "MMERGE7";
 /* Google Analytics 4: paste the Measurement ID (looks like "G-XXXXXXXXXX") from Admin > Data streams.
@@ -243,10 +245,11 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
     return new Promise(function (resolve, reject) {
       if (!P2P_MAILCHIMP_URL) return reject(new Error("Mailchimp URL not set"));
       var tags = (v.interests || v.interest || "").split(", ").map(function (x) { return P2P_MAILCHIMP_TAGS[x]; }).filter(Boolean);
+      if (P2P_MAILCHIMP_FORM_TAGS[source]) tags.unshift(P2P_MAILCHIMP_FORM_TAGS[source]);
       if (P2P_MAILCHIMP_SITE_TAG) tags.unshift(P2P_MAILCHIMP_SITE_TAG);
       /* SOURCE = which website form they used (an optional "Signup source" audience field with merge tag SOURCE). */
       var q = { EMAIL: v.email, FNAME: v.first_name || "", LNAME: v.last_name || "", PHONE: v.phone || "" };
-      if (P2P_MAILCHIMP_SOURCE_FIELD) q[P2P_MAILCHIMP_SOURCE_FIELD] = "Website: " + (source || location.pathname);
+      if (P2P_MAILCHIMP_SOURCE_FIELD) q[P2P_MAILCHIMP_SOURCE_FIELD] = "Website: " + (source || location.pathname) + (v.course ? " (" + v.course + ")" : "");
       /* text messages: only with the consent box checked; Mailchimp's SMS field wants +1XXXXXXXXXX */
       if (v.sms && v.phone) {
         var d = v.phone.replace(/[^\d+]/g, "");
