@@ -145,7 +145,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         body: "Edward was one of dozens of pastors from Uganda, Sudan and South Sudan who traveled for days to the Kampala cohort, some from refugee camps. One busload overturned on the way; they crawled out and kept coming. Every pastor went home with a backpack of books they could never buy on their own.",
         quote: "I came with dark glasses on my eyes, but now they are clear.", by: "Edward, Kampala cohort",
         bridge: "Pastors like Edward are on a waiting list for the next conference in Uganda." },
-      { id: "manuel", name: "Manuel", place: "El Salvador", source: "Spring 2026 report", img: "images/manuel.jpg", pos: "center 58%",
+      { id: "manuel", name: "Manuel", place: "El Salvador", source: "Spring 2026 report", img: "images/manuel-graduation.jpg", pos: "center 8%",
         head: "From a stagnant church to five church plants",
         body: "Manuel Pacheco was one of five pastors in P2P's very first class in San Salvador. His church was inward and lifeless. He trained his congregation with P2P, and today they run ministries across their community, have planted five churches with more on the way, and Manuel helps launch P2P in other countries.",
         quote: "", by: "",
