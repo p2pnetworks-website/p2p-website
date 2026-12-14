@@ -37,9 +37,9 @@ def head(title, desc, url):
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1)+BASE+url, h)
     return h
 
-def page(title, desc, url, crumb, h1, lede, body, bg="images/books.jpg"):
+def page(title, desc, url, crumb, h1, lede, body, bg="images/banners/uganda.jpg"):
     hero = f'''<section class="page-hero on-dark">
-  <div class="bg" style="background-image:url({bg})" aria-hidden="true"></div>
+  <div class="bg" style="background-image:url({bg});background-position:center 40%" aria-hidden="true"></div>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div>
     <h1>{h1}</h1>
@@ -162,5 +162,5 @@ for c in COURSES:
 {request_block(c["title"])}'''
     open(f"course-{s}.html", "w").write(page(f"{c['title']}: Free Course for Pastors | Pastor to Pastor",
         c["short"] + " A free P2P course with coursebook, student guide and discussion guides.",
-        f"course-{s}.html", '<a href="courses.html">Course Library</a>', E(c["title"]), E(c["sub"]), body, bg="images/books.jpg"))
+        f"course-{s}.html", '<a href="courses.html">Course Library</a>', E(c["title"]), E(c["sub"]), body, bg="images/banners/uganda.jpg"))
 print("built", len(COURSES), "courses")
