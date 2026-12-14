@@ -746,13 +746,19 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 .lg-amts .btn{padding:14px 20px}
 .btn-line-light{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:transparent}
 .btn-line-light:hover{background:#fff;color:var(--teal)}
-/* graduation photo strip under Our model */
-.grad-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:26px 0 36px}
-.grad-strip figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--teal-2)}
-.grad-strip img{width:100%;height:100%;object-fit:cover;display:block}
-.grad-strip figcaption{position:absolute;inset:auto 0 0 0;padding:18px 10px 8px;font:800 10.5px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,rgba(10,44,49,.85))}
+/* graduation polaroid wall under Our model */
+.grad-strip{display:flex;justify-content:center;margin:30px 0 44px;padding:8px 14px}
+.grad-strip figure{flex:0 1 215px;min-width:0;margin:0 -14px;background:#fffdf7;padding:9px 9px 0;border-radius:5px;box-shadow:0 18px 34px -18px rgba(0,0,0,.55);transform:rotate(var(--r));transition:transform .2s ease,box-shadow .2s ease;position:relative}
+.grad-strip figure:nth-child(even){margin-top:26px}
+.grad-strip figure:hover{transform:rotate(0) scale(1.07);z-index:5;box-shadow:0 26px 44px -18px rgba(0,0,0,.6)}
+.grad-strip img{width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:2px;display:block}
+.grad-strip figcaption{font:italic 700 13px/1.3 var(--display);color:var(--teal);padding:9px 4px 11px}
 @media (max-width:900px){
-  .grad-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scroll-padding-left:20px;scrollbar-width:none}
+  .grad-strip{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:22px -20px 34px;padding:14px 34px 26px;scroll-padding-left:34px;scrollbar-width:none}
   .grad-strip::-webkit-scrollbar{display:none}
-  .grad-strip figure{flex:0 0 72%;scroll-snap-align:start}
+  .grad-strip figure{flex:0 0 64%;margin:0 -4px;scroll-snap-align:start}
+  .grad-strip figure:nth-child(even){margin-top:14px}
+  .grad-strip figcaption{font-size:14px}
 }
+@media (prefers-reduced-motion:reduce){.grad-strip figure{transition:none}}
+@media (min-width:901px) and (max-width:1200px){.grad-strip{padding:8px 4px}.grad-strip figure{margin:0 -5px}.grad-strip figcaption{font-size:11.5px}}
