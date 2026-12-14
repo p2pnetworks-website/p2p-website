@@ -742,3 +742,7 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 .dl-give a{font-weight:800;color:var(--orange-deep);text-decoration:none}
 .dl-give a:hover{text-decoration:underline}
 @media (max-width:760px){.lg-cards{grid-template-columns:1fr}.lg-card .btn{white-space:normal}}
+.lg-amts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.lg-amts .btn{padding:14px 20px}
+.btn-line-light{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn-line-light:hover{background:#fff;color:var(--teal)}
