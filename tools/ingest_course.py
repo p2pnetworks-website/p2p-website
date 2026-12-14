@@ -19,7 +19,7 @@ for k in ["synopsis", "student-guide", "coursebook", "discussion-guides", "assig
     shutil.copy(src[k], f"{d}/{slug}-{k}.pdf")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_cover import make_cover
-make_cover(src["suite"], slug)  # sharp WebP covers, see tools/make_cover.py
+make_cover(src["coursebook"], slug)  # cover = the coursebook's front page; see tools/make_cover.py
 syn = txt(src["synopsis"])
 def section(a, b):
     m = re.search(re.escape(a) + r"\s*(.*?)\s*" + re.escape(b), syn, re.S); return m.group(1) if m else ""

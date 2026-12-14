@@ -25,8 +25,8 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
    copies the five public PDFs into `courses/<slug>/`, makes the cover, and reads the description, objectives,
    sessions and subtitle into `courses/courses.json`. Check and tidy the JSON entry (subtitle capitalization, a short card blurb).
    For a file refresh where the text hasn't changed, just copy the PDFs over and rerun the cover step.
-2. Covers: always `python3 tools/make_cover.py <Resource_Suite.pdf> <slug>`, which the ingest script runs. It renders page 1
-   of the Resource Suite at high resolution into `cover-640.webp` and `cover-1280.webp` (served with srcset, so phones get the sharp one)
+2. Covers: always `python3 tools/make_cover.py courses/<slug>/<slug>-coursebook.pdf <slug>`, which the ingest script runs. It renders page 1
+   of the coursebook (the book's own cover, not the Resource Suite) at high resolution into `cover-640.webp` and `cover-1280.webp` (served with srcset, so phones get the sharp one)
    plus `cover.jpg`. Don't shrink covers to 640px JPEG; that made the cover text blurry.
 3. `python3 tools/build_courses.py` rebuilds the library and course pages.
 4. Only published courses appear (no "coming soon" placeholders). The instructor-materials request form appears only on course pages.
