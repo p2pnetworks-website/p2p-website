@@ -725,3 +725,6 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 .course-request select{width:100%}
 @media (max-width:860px){.course-top,.course-cols,.course-request .wrap{grid-template-columns:1fr}.course-cover{max-width:300px}}
 .lib-intro p+p,.course-info p+p{margin-top:12px}
+.lede-link{font-weight:800;color:var(--orange-deep);text-decoration:none;white-space:nowrap}
+.lede-link:hover{text-decoration:underline}
+.pillar p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
