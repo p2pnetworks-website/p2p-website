@@ -144,5 +144,68 @@
    "Conflict and Difficult People",
    "Things to Remember"
   ]
+ },
+ {
+  "slug": "theology-of-god",
+  "title": "Theology of God",
+  "group": "Theological",
+  "sub": "Holiness, Covenant and His Nature",
+  "short": "What the whole Bible teaches about God: His revelation, His character and attributes, the Trinity, Jesus Christ and the Holy Spirit.",
+  "about": [
+   "The Theology of God course introduces pastors and church leaders to what the whole Bible teaches about God: His revelation in Scripture, His character and attributes, the Trinity, the person and work of Jesus Christ, and the person and work of the Holy Spirit.",
+   "The course is grounded in the conviction that what we believe about God shapes who we become. Its aim is not academic knowledge alone but worship, faithful teaching and wise ministry that keeps churches anchored in sound doctrine."
+  ],
+  "goals": [
+   "Explain why theology matters for every believer and how to study it faithfully",
+   "Distinguish general and special revelation and explain the canon of Scripture",
+   "Defend the inspiration, authority, inerrancy, clarity and sufficiency of Scripture",
+   "Describe God’s attributes and apply them to life and ministry",
+   "Explain the doctrine of the Trinity and recognize common errors",
+   "Explain the humanity, deity, death, resurrection and ministry of Christ, and the work of the Holy Spirit"
+  ],
+  "sessions": [
+   "Why Theology Matters",
+   "God Reveals Himself",
+   "The Nature of Scripture",
+   "Knowing God and His Independence",
+   "God Is Spirit and God Is Truth",
+   "God Is Sovereign and Holy",
+   "God Is Good",
+   "The Trinity",
+   "God the Son",
+   "Christ’s Death, Resurrection and Ministry",
+   "The Holy Spirit"
+  ]
+ },
+ {
+  "slug": "theology-of-salvation",
+  "title": "Theology of Salvation",
+  "group": "Theological",
+  "sub": "Redemption, New Life and Grace",
+  "short": "What the Bible teaches about salvation: creation, humanity, sin, the atonement, how a person is saved and the benefits of new life in Christ.",
+  "about": [
+   "The Theology of Salvation course introduces pastors and church leaders to soteriology: the biblical teaching on creation, humanity, sin, the atonement, how a person is saved, and the fullness and benefits of salvation in Christ.",
+   "The course aims to help pastors understand the gospel deeply and preach it clearly, holding together God’s holiness and His love, and treating sincere differences among believers, such as Calvinism and Arminianism, with fairness and grace."
+  ],
+  "goals": [
+   "Explain the doctrine of creation and humanity’s creation in God’s image",
+   "Define sin, its origin, its inheritance and its consequences",
+   "Explain the atonement and evaluate the main theories",
+   "Describe how God initiates salvation and how people respond",
+   "Explain regeneration, union with Christ, justification, sanctification and glorification",
+   "Describe the benefits of salvation and compare Calvinist and Arminian views fairly"
+  ],
+  "sessions": [
+   "God the Creator",
+   "Created in God’s Image",
+   "Sin and Its Consequences",
+   "Depravity and the Word of Life",
+   "The Atonement",
+   "God Initiates Salvation",
+   "Our Response and New Life",
+   "Justified, Sanctified, Glorified",
+   "The Benefits of Salvation",
+   "Calvinism, Arminianism and the Spirit"
+  ]
  }
 ]
