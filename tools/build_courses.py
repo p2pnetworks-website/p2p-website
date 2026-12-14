@@ -73,7 +73,28 @@ lib_body = f'''<div class="wrap">
     <p>Each course comes with a complete teaching suite: a coursebook, a student guide, discussion guides, assignments, an exam and slides. Open any course to download the student materials free, or to request the instructor materials if you are teaching it.</p>
   </div>
 {cards}
-</div>'''
+</div>
+<section class="lib-give on-dark" id="give-reach">
+  <div class="wrap">
+    <div class="lg-head">
+      <div class="eyebrow">Help us reach further</div>
+      <h2>Put these courses in <i>every pastor\u2019s language.</i></h2>
+      <p>Every course here is free because donors cover the cost. Your gift helps open new regions and translate the course library, so more pastors can be trained in the language they think and preach in.</p>
+    </div>
+    <div class="lg-cards">
+      <div class="lg-card">
+        <h3>Unlock the Middle East &amp; North Africa</h3>
+        <p>We are developing key partnerships now to expand training into these areas. Help us be ready as doors open.</p>
+        <a class="btn btn-orange" href="donate.html?fund=mena#give">Give to the MENA region</a>
+      </div>
+      <div class="lg-card">
+        <h3>Translate the course library</h3>
+        <p>The courses are being translated into new languages, including Arabic, and every translation is proofread before it reaches pastors.</p>
+        <a class="btn btn-orange" href="donate.html#give">Give toward translation</a>
+      </div>
+    </div>
+  </div>
+</section>'''
 open("courses.html", "w").write(page("Course Library: Free Pastor Training Courses | Pastor to Pastor",
   "The twelve courses Pastor to Pastor Training Networks teaches pastors around the world. Free coursebooks, student guides and discussion guides for churches and training networks.",
   "courses.html", "Resources", "Course Library", "Free, Bible-centered courses for training pastors and church leaders.", lib_body + REQUEST if False else lib_body + "\n__REQUEST__"))
@@ -130,6 +151,7 @@ for c in COURSES:
   <h2>Free downloads</h2>
   <p class="dl-note">Freely given for training pastors. Please feel free to print and copy them for your cohort.</p>
   <ul class="dl-list">{dl}</ul>
+  <p class="dl-give">These courses are free because donors cover the cost. <a href="courses.html#give-reach">Help translate them for pastors in new regions →</a></p>
   <p class="dl-back"><a href="courses.html">← Back to the Course Library</a></p>
 </div>
 {request_block(c["title"])}'''

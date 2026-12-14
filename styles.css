@@ -728,3 +728,17 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 .lede-link{font-weight:800;color:var(--orange-deep);text-decoration:none;white-space:nowrap}
 .lede-link:hover{text-decoration:underline}
 .pillar p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.lib-give{background:var(--teal);color:#fff;margin-top:56px;padding:56px 0}
+.lg-head{max-width:760px}
+.lg-head h2{font:900 clamp(28px,3.4vw,38px)/1.15 var(--display);margin:8px 0 12px}
+.lg-head h2 i{color:var(--orange-soft)}
+.lg-head p{font-size:17.5px;line-height:1.6;opacity:.92}
+.lg-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.lg-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lg-card h3{font:900 21px/1.25 var(--display);margin:0}
+.lg-card p{margin:0 0 8px;line-height:1.55;opacity:.9}
+.lg-card .btn{margin-top:auto}
+.dl-give{margin:22px 0 0;padding:14px 18px;background:var(--orange-wash);border-radius:12px;font-size:15.5px}
+.dl-give a{font-weight:800;color:var(--orange-deep);text-decoration:none}
+.dl-give a:hover{text-decoration:underline}
+@media (max-width:760px){.lg-cards{grid-template-columns:1fr}.lg-card .btn{white-space:normal}}
