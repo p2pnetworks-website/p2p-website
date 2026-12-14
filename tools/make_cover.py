@@ -1,5 +1,5 @@
-"""Sharp course covers from page 1 of a course's Resource Suite PDF.
-python3 tools/make_cover.py <Resource_Suite.pdf> <slug>
+"""Sharp course covers from page 1 of a course's coursebook PDF (the 2027 edition book cover).
+python3 tools/make_cover.py <coursebook.pdf> <slug>   (e.g. courses/<slug>/<slug>-coursebook.pdf)
 Writes courses/<slug>/cover-640.webp and cover-1280.webp (the page picks the right one for the screen)
 and cover.jpg (1280 wide, for link previews and old browsers).
 Why: covers are mostly fine text, so they are rendered straight from the PDF at 1280px (2x for sharp
