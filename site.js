@@ -4,6 +4,7 @@ var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab
 /* Designated Tithe.ly funds. A link to donate.html?fund=<key>#give opens the giving form with that fund selected. */
 var P2P_FUNDS = {
   mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" },
+  translation: { id: "41b4c91b-5496-4493-85d0-93e6826ce6db", label: "Course Translation" },
   trips: { id: "d94e35b4-96be-42c8-9416-c03971ed3bd8", label: "Teaching Trips" },
   advent: { id: "4c8f4551-317c-44b3-9b73-c972ee5bced5", label: "Shepherd\u2019s Gift (Christmas match)" }
 };
