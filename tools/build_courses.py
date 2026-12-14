@@ -1,6 +1,6 @@
 """Builds courses.html and one page per course from COURSES below.
 Run from the repo root: python3 tools/build_courses.py
-Each available course has its files in courses/<slug>/ (cover.jpg + public PDFs)."""
+Each available course has its files in courses/<slug>/ (cover-640.webp, cover-1280.webp, cover.jpg + public PDFs)."""
 import html, os, re
 E = html.escape
 BASE = "https://www.p2pnetworks.org/"
@@ -63,7 +63,7 @@ for g, label in [("Theological", "Theological courses"), ("Principle", "Principl
     for n in names:
         c = avail.get(n)
         if c:
-            cards += f'''<a class="course-card" href="course-{c["slug"]}.html"><img src="courses/{c["slug"]}/cover.jpg" alt="{E(c["title"])} course cover" width="640" height="828" loading="lazy"><div class="cc-body"><h3>{E(c["title"])}</h3><p>{E(c["short"])}</p><span class="cc-link">View course &amp; downloads →</span></div></a>\n'''
+            cards += f'''<a class="course-card" href="course-{c["slug"]}.html"><img src="courses/{c["slug"]}/cover-640.webp" srcset="courses/{c["slug"]}/cover-640.webp 640w, courses/{c["slug"]}/cover-1280.webp 1280w" sizes="(max-width:600px) 92vw, 300px" alt="{E(c["title"])} course cover" width="640" height="828" loading="lazy"><div class="cc-body"><h3>{E(c["title"])}</h3><p>{E(c["short"])}</p><span class="cc-link">View course &amp; downloads →</span></div></a>\n'''
         else:
             cards += f'<div class="course-card soon"><div class="cc-ph"><span>{E(n)}</span></div><div class="cc-body"><h3>{E(n)}</h3><p class="cc-soon">Coming soon</p></div></div>\n'
     cards += '</div>\n'
@@ -114,7 +114,7 @@ for c in COURSES:
     s = c["slug"]; d = f"courses/{s}"
     dl = "".join(f'<li><a href="{d}/{s}-{k}.pdf" download><span class="dl-ico" aria-hidden="true">PDF</span><span><b>{E(lab)}</b><small>{E(what)} · {size(f"{d}/{s}-{k}.pdf")}</small></span></a></li>' for k, lab, what in PUBLIC)
     body = f'''<div class="wrap course-top">
-  <div class="course-cover"><img src="{d}/cover.jpg" alt="{E(c["title"])} course cover" width="640" height="828"></div>
+  <div class="course-cover"><img src="{d}/cover-640.webp" srcset="{d}/cover-640.webp 640w, {d}/cover-1280.webp 1280w" sizes="(max-width:860px) 300px, 340px" alt="{E(c["title"])} course cover" width="640" height="828"></div>
   <div class="course-info">
     <div class="eyebrow">{E(c["group"])} course · {len(c["sessions"])} sessions · 12 teaching hours</div>
     <h2>{E(c["title"])}: <i>{E(c["sub"])}</i></h2>

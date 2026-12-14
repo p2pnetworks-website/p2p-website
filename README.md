@@ -2,17 +2,33 @@
 
 Static site for p2pnetworks.org, hosted on Netlify.
 
-- Every push to `main` publishes the live site automatically.
-- Changes are proposed on a branch with a pull request; Netlify builds a preview link for review before merging.
+- Every push to `main` publishes the live site automatically and costs 15 Netlify credits, so changes are batched.
+- Changes go on a branch with a pull request; Netlify builds a free preview link. Merge only after Tad approves going live.
 - No build step: the files in this folder are the site.
 
 Site rules:
 - Contact shown publicly is info@p2pnetworks.org only (no phone numbers).
-- Form submissions go to tad@p2pnetworks.org (setting at the top of `site.js`).
-- Giving links use the general Tithe.ly form (setting at the top of `site.js`).
+- Forms are received by Netlify Forms (Netlify sends the notification emails; course requests go to jason@p2pnetworks.org). A checked "updates" box also adds the person to Mailchimp with the Website tag.
+- Giving links use the Tithe.ly fund IDs set at the top of `site.js`.
 - Armenia is described only as training pastors from restricted Islamic nations.
 - No $300-per-pastor figure; no Baptist Faith and Message line.
 
-Hosting: Netlify team "Pastor to Pastor Training Networks" (project p2pwebtest). Every pull request gets a free Deploy Preview; merging to main publishes (15 credits per production deploy), so changes are batched.
+Hosting: Netlify team "Pastor to Pastor Training Networks", project "p2pnetworks" (p2pnetworks.netlify.app), DNS on Netlify DNS. Newsletter PDFs live in wp-content/uploads/ so old WordPress links keep working.
 
-Hosting: Netlify project "p2pnetworks" (p2pnetworks.netlify.app), DNS on Netlify DNS. Newsletter PDFs live in wp-content/uploads/ so old WordPress links keep working.
+## Course Library (Resources > Course Library)
+
+Pages: `courses.html` (library) and `course-<slug>.html` (one per course), all generated. Never hand-edit them.
+
+To add or update a course from its resource-suite files (Synopsis, Student Guide, `_2027` coursebook, Peer Discussion Guides, Assignments, Resource Suite):
+
+1. `python3 tools/ingest_course.py <folder with the files> <file-name prefix> <slug> "<Title>" <Theological|Principle>`
+   copies the five public PDFs into `courses/<slug>/`, makes the cover, and reads the description, objectives,
+   sessions and subtitle into `courses/courses.json`. Check and tidy the JSON entry (subtitle capitalization, a short card blurb).
+   For a file refresh where the text hasn't changed, just copy the PDFs over and rerun the cover step.
+2. Covers: always `python3 tools/make_cover.py <Resource_Suite.pdf> <slug>`, which the ingest script runs. It renders page 1
+   of the Resource Suite at high resolution into `cover-640.webp` and `cover-1280.webp` (served with srcset, so phones get the sharp one)
+   plus `cover.jpg`. Don't shrink covers to 640px JPEG; that made the cover text blurry.
+3. `python3 tools/build_courses.py` rebuilds the library and course pages.
+4. Only published courses appear (no "coming soon" placeholders). The instructor-materials request form appears only on course pages.
+5. Public downloads: Coursebook, Student Guide, Synopsis, Peer Discussion Guides, Assignments. Never publish the Master Teaching Guide,
+   slides, exam, answer key or Resource Suite. Those are sent on request.

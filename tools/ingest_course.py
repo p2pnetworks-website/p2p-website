@@ -17,8 +17,9 @@ txt = lambda f, a="": subprocess.run(["pdftotext"] + (a.split() if a else []) + 
 d = f"courses/{slug}"; os.makedirs(d, exist_ok=True)
 for k in ["synopsis", "student-guide", "coursebook", "discussion-guides", "assignments"]:
     shutil.copy(src[k], f"{d}/{slug}-{k}.pdf")
-subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "110", "-png", "-singlefile", src["suite"], f"/tmp/{slug}-cover"], check=True)
-im = Image.open(f"/tmp/{slug}-cover.png").convert("RGB"); im.thumbnail((640, 1000), Image.LANCZOS); im.save(f"{d}/cover.jpg", quality=86)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_cover import make_cover
+make_cover(src["suite"], slug)  # sharp WebP covers, see tools/make_cover.py
 syn = txt(src["synopsis"])
 def section(a, b):
     m = re.search(re.escape(a) + r"\s*(.*?)\s*" + re.escape(b), syn, re.S); return m.group(1) if m else ""
