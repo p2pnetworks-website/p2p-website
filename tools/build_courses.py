@@ -12,6 +12,14 @@ PUBLIC = [  # key, label, what it is
   ("discussion-guides", "Peer Discussion Guides", "Four mentor-led guides for groups of 5 to 8 pastors"),
   ("assignments", "Student Assignments", "Two written or oral assignments that apply the course"),
 ]
+INSTRUCTOR_FILES = [  # key, extension, label, what
+  ("teaching-guide", "pdf", "Master Teaching Guide", "Full teaching notes for presenters"),
+  ("slides", "pptx", "Teaching Slides (PowerPoint)", "The slide deck to teach from"),
+  ("slides", "pdf", "Teaching Slides (PDF)", "The slides, 8 per page, for printing"),
+  ("exam", "pdf", "Course Exam", "The end-of-course exam"),
+  ("exam-answer-key", "pdf", "Exam Answer Key", "For instructors and facilitators only"),
+  ("resource-suite", "pdf", "Complete Resource Suite", "Every course resource in one file"),
+]
 INSTRUCTOR = ["Master Teaching Guide for presenters", "Teaching slides (PowerPoint and PDF)",
               "Course exam and answer key", "The complete Resource Suite in one file"]
 
@@ -112,8 +120,7 @@ def request_block(course_title=""):
     <div class="cr-copy">
       <div class="eyebrow">For pastors, instructors and training networks</div>
       <h2>Request access to the course materials</h2>
-      <p>Tell us a little about yourself and how you'll use the course. Once your request is approved, we'll email you the password to the course downloads, which unlocks every course's coursebook, student guide, discussion guides and assignments.</p>
-      <p>Teaching the course? Check the box and we'll also send the instructor suite:</p>
+      <p>Tell us a little about yourself and how you'll use the course. Once your request is approved, we'll email you the password to the course downloads. It unlocks everything for every course: the coursebook, student guide, discussion guides and assignments, plus the instructor materials:</p>
       <ul>{"".join(f"<li>{E(x)}</li>" for x in INSTRUCTOR)}</ul>
       <p class="cr-have">Already have the password? <a href="downloads.html">Unlock the downloads →</a></p>
     </div>
@@ -126,7 +133,6 @@ def request_block(course_title=""):
         <div class="row2"><label class="field">Church or ministry <small>(optional)</small><input name="church" autocomplete="organization"></label><label class="field">Country <small>(optional)</small><input name="country" autocomplete="country-name"></label></div>
         <label class="field">Course<select name="course">{opt}<option>Other / several courses</option></select></label>
         <label class="field">Where and how will you teach it? <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
-        <label class="check"><input type="checkbox" name="instructor" value="yes"><span>I'm teaching this course and need the instructor materials too</span></label>
         <label class="check"><input type="checkbox" name="updates" value="yes"><span>Send me P2P updates and prayer needs</span></label>
         <p class="err" role="alert" hidden></p>
         <button class="btn btn-orange" type="submit">Request access</button>
@@ -141,6 +147,8 @@ open("courses.html", "w").write(lib)
 
 for c in COURSES:
     s = c["slug"]; d = f"courses/{s}"; pdfs = f"dl/{s}"
+    lock = '<span class="dl-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'
+    dli = "".join(f'<li><a href="/{pdfs}/{s}-{k}.{x}" download>{lock}<span><b>{E(lab)}</b><small>{E(what)} · {size(f"{pdfs}/{s}-{k}.{x}")}</small></span></a></li>' for k, x, lab, what in INSTRUCTOR_FILES if os.path.exists(f"{pdfs}/{s}-{k}.{x}"))
     dl = "".join(f'<li><a href="/{pdfs}/{s}-{k}.pdf" download><span class="dl-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>{E(lab)}</b><small>{E(what)} · {size(f"{pdfs}/{s}-{k}.pdf")}</small></span></a></li>' for k, lab, what in PUBLIC)
     body = f'''<div class="wrap course-top">
   <div class="course-cover"><img src="{d}/cover-640.webp" srcset="{d}/cover-640.webp 640w, {d}/cover-1280.webp 1280w" sizes="(max-width:860px) 300px, 340px" alt="{E(c["title"])} course cover" width="640" height="828"></div>
@@ -158,7 +166,10 @@ for c in COURSES:
 <div class="wrap" id="downloads">
   <h2>Course downloads</h2>
   <p class="dl-note">Freely given for training pastors, and free to print and copy for your cohort. The downloads are password protected: <a href="#request">request access</a> and we'll email you the password, or <a href="downloads.html">enter the password</a> if you have it.</p>
+  <h3 class="dl-h">Student materials</h3>
   <ul class="dl-list">{dl}</ul>
+  <h3 class="dl-h">Instructor materials</h3>
+  <ul class="dl-list">{dli}</ul>
   <p class="dl-give">These courses are free because donors cover the cost. <a href="courses.html#give-reach">Help translate them for pastors in new regions →</a></p>
   <p class="dl-back"><a href="courses.html">← Back to the Course Library</a></p>
 </div>
@@ -199,7 +210,8 @@ rows = ""
 for c in COURSES:
     s = c["slug"]; pdfs = f"dl/{s}"
     items = "".join(f'<li><a href="/{pdfs}/{s}-{k}.pdf" download><span class="dl-ico" aria-hidden="true">PDF</span><span><b>{E(lab)}</b><small>{size(f"{pdfs}/{s}-{k}.pdf")}</small></span></a></li>' for k, lab, what in PUBLIC)
-    rows += f'<section class="dl-course"><img src="/courses/{s}/cover-640.webp" alt="" width="640" height="828" loading="lazy"><div><h2><a href="/course-{s}.html">{E(c["title"])}</a></h2><ul class="dl-list">{items}</ul></div></section>\n'
-idx = page("Course Downloads (unlocked) | Pastor to Pastor", "P2P course downloads.", "dl/", '<a href="courses.html">Course Library</a>', "Course downloads", "Every course's coursebook, student guide, discussion guides and assignments. Freely given for training pastors: please print and copy them for your cohort.", f'<div class="wrap">{rows}</div>')
+    items_i = "".join(f'<li><a href="/{pdfs}/{s}-{k}.{x}" download><span class="dl-ico" aria-hidden="true">{"PPT" if x=="pptx" else "PDF"}</span><span><b>{E(lab)}</b><small>{size(f"{pdfs}/{s}-{k}.{x}")}</small></span></a></li>' for k, x, lab, what in INSTRUCTOR_FILES if os.path.exists(f"{pdfs}/{s}-{k}.{x}"))
+    rows += f'<section class="dl-course"><img src="/courses/{s}/cover-640.webp" alt="" width="640" height="828" loading="lazy"><div><h2><a href="/course-{s}.html">{E(c["title"])}</a></h2><h3 class="dl-h">Student materials</h3><ul class="dl-list">{items}</ul><h3 class="dl-h">Instructor materials</h3><ul class="dl-list">{items_i}</ul></div></section>\n'
+idx = page("Course Downloads (unlocked) | Pastor to Pastor", "P2P course downloads.", "dl/", '<a href="courses.html">Course Library</a>', "Course downloads", "Every course's student and instructor materials. Freely given for training pastors: please print and copy them for your cohort.", f'<div class="wrap">{rows}</div>')
 idx = idx.replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex, nofollow">', 1)
 open("dl/index.html","w").write(idx)

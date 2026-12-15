@@ -30,8 +30,9 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
    plus `cover.jpg`. Don't shrink covers to 640px JPEG; that made the cover text blurry.
 3. `python3 tools/build_courses.py` rebuilds the library, the course pages, `downloads.html` (password page) and `dl/index.html` (the unlocked list), and links each published course in the list on approach.html.
 4. Only published courses appear (no "coming soon" placeholders). The request-access form appears only on course pages (it goes to Jason; a checked box flags instructor materials).
-5. Public downloads: Coursebook, Student Guide, Synopsis, Peer Discussion Guides, Assignments. Never publish the Master Teaching Guide,
-   slides, exam, answer key or Resource Suite. Those are sent on request.
+5. Downloads (all behind the password, under `dl/<slug>/`): student files (Coursebook, Student Guide, Synopsis, Peer Discussion Guides, Assignments)
+   and instructor files (Master Teaching Guide, slides PDF and PPTX, Exam, Answer Key, Resource Suite; copied by `tools/instructor_files.py`,
+   which the ingest script runs). Nothing under `dl/` may ever be linked or served without the password check.
 
 ### Password-protected downloads
 

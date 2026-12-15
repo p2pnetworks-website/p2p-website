@@ -20,7 +20,9 @@ for k in ["synopsis", "student-guide", "coursebook", "discussion-guides", "assig
 os.makedirs(f"courses/{slug}", exist_ok=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_cover import make_cover
-make_cover(src["coursebook"], slug)  # cover = the coursebook's front page; see tools/make_cover.py
+make_cover(src["coursebook"], slug)
+from instructor_files import copy as copy_instructor
+copy_instructor(up, prefix, slug)  # teaching guide, slides, exam, answer key, resource suite -> dl/<slug>/  # cover = the coursebook's front page; see tools/make_cover.py
 syn = txt(src["synopsis"])
 def section(a, b):
     m = re.search(re.escape(a) + r"\s*(.*?)\s*" + re.escape(b), syn, re.S); return m.group(1) if m else ""

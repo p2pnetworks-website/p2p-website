@@ -788,3 +788,5 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 .dl-course h2{font:900 22px/1.2 var(--display);margin:0 0 12px}
 .dl-course h2 a{color:var(--teal);text-decoration:none}
 @media (max-width:600px){.dl-course{grid-template-columns:72px 1fr;gap:14px}.dl-course img{width:72px}}
+.dl-h{font:800 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);margin:22px 0 12px}
+#downloads .dl-h:first-of-type,.dl-course h2+.dl-h{margin-top:4px}
