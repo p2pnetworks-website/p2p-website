@@ -271,5 +271,35 @@
    "How to Mentor Others",
    "Putting It All Together"
   ]
+ },
+ {
+  "slug": "evangelism",
+  "title": "Evangelism",
+  "group": "Principle",
+  "sub": "Sharing the Good News in Word and Life",
+  "short": "How people come to Christ and how pastors share the gospel and lead their churches in evangelism, from the urgency of the task to practical strategies.",
+  "about": [
+   "The Evangelism course equips pastors and church leaders to share the gospel and to lead their churches in evangelism. It moves from the biblical meaning and urgency of evangelism to the principles of how people come to Christ, tools that prepare hearts, the gospel itself, personal and friendship evangelism, building an evangelistic church and practical strategies.",
+   "The course aims to give a biblical and realistic view of how people come to Christ and how God uses His people in the process."
+  ],
+  "goals": [
+   "Explain the biblical meaning of evangelism",
+   "Describe theological and practical reasons to evangelize",
+   "Explain five axioms of how people come to Christ",
+   "Use six tools that cultivate the harvest field",
+   "Present the gospel clearly and explain repentance and faith",
+   "Practice friendship evangelism and share a personal testimony",
+   "Lead a church to become evangelistic"
+  ],
+  "sessions": [
+   "Defining the Task",
+   "The Urgency of the Task",
+   "Principles of the Harvest",
+   "Tools for the Harvest",
+   "The Gospel of Life",
+   "Sharing the Gospel",
+   "Creating an Evangelistic Church",
+   "Practical Harvest Strategies"
+  ]
  }
 ]
