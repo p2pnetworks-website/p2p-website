@@ -36,7 +36,7 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
 ### Password-protected downloads
 
 - Every course PDF lives under `/dl/`. The edge function `netlify/edge-functions/dl-guard.js` serves `/dl/*` only to browsers holding a valid unlock cookie; everyone else is sent to `/downloads.html`.
-- `/downloads.html` posts the password to `/api/unlock` (`netlify/edge-functions/unlock.js`), which sets a signed cookie for 30 days.
+- `/downloads.html` posts the password to `/api/unlock` (`netlify/edge-functions/unlock.js`, helpers in `netlify/lib/dl-auth.js`), which sets a signed cookie for 30 days.
 - The password is the Netlify environment variable `DOWNLOAD_PASSWORD` (Site configuration > Environment variables). It is never in the code. To change it: edit the variable, then Deploys > Trigger deploy (one production deploy). Changing it signs everyone out.
 - If the variable is missing, nothing unlocks (fails closed).
 - Never link PDFs from public pages except through `/dl/`; never commit the password.

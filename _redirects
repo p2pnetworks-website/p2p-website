@@ -33,4 +33,4 @@
 /contact/*            /contact.html                  301
 
 # Course PDFs moved behind the downloads password (old public links -> protected copy)
-/courses/:slug/:file.pdf   /dl/:slug/:file.pdf   301
+/courses/:slug/:file   /dl/:slug/:file   301

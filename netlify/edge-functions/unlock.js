@@ -1,5 +1,5 @@
 // Checks the course-downloads password and sets the unlock cookie.
-import { COOKIE, DAYS, makeToken, passwordOk } from "./_auth.js";
+import { COOKIE, DAYS, makeToken, passwordOk } from "../lib/dl-auth.js";
 
 export default async (request, context) => {
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });

@@ -1,5 +1,5 @@
 // Protects everything under /dl/: only browsers holding a valid unlock cookie get the files.
-import { COOKIE, validToken } from "./_auth.js";
+import { COOKIE, validToken } from "../lib/dl-auth.js";
 
 export default async (request, context) => {
   const ok = await validToken(context.cookies.get(COOKIE));
