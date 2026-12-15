@@ -239,5 +239,37 @@
    "Judgment, Heaven and Hell",
    "Angels, Demons and Satan"
   ]
+ },
+ {
+  "slug": "discipleship",
+  "title": "Discipleship",
+  "group": "Principle",
+  "sub": "Being and Making Disciples of Jesus",
+  "short": "How pastors grow as disciples of Jesus and lead their churches to make disciples: the heart, small groups, mentoring and spiritual disciplines.",
+  "about": [
+   "The Discipleship course equips pastors and church leaders to be disciples of Jesus and to make disciples in their churches. It begins with the nature and goal of spirituality and moves through how people grow, how Jesus made disciples, the pastor’s role, a culture of spiritual growth, small groups and spiritual disciplines.",
+   "The course aims to help leaders focus discipleship on the heart and on right relationships, and to lead their churches with an intentional strategy that teaches, models, mentors and leads people toward Christlikeness."
+  ],
+  "goals": [
+   "Define genuine spirituality as righteousness",
+   "Explain why Christlikeness and the heart are the goal of discipleship",
+   "Describe how people grow: revelation, repentance and righteousness",
+   "Describe how Jesus made disciples and why it requires intentionality and commitment",
+   "Explain the pastor’s four roles: teach, model, mentor and lead",
+   "Build a culture of koinonia and a small group ministry",
+   "Promote the Word, prayer and worship as spiritual disciplines"
+  ],
+  "sessions": [
+   "The Nature of Spirituality",
+   "The Goal of Spirituality",
+   "How People Grow Spiritually",
+   "Making Disciples",
+   "The Pastor as a Disciple Maker",
+   "Creating a Culture of Spiritual Growth",
+   "Small Groups",
+   "Spiritual Disciplines",
+   "How to Mentor Others",
+   "Putting It All Together"
+  ]
  }
 ]
