@@ -301,5 +301,34 @@
    "Creating an Evangelistic Church",
    "Practical Harvest Strategies"
   ]
+ },
+ {
+  "slug": "preaching",
+  "title": "Preaching",
+  "group": "Principle",
+  "sub": "Proclaiming God’s Word Faithfully and Well",
+  "short": "How pastors let the text shape the message: biblical preaching, sermon planning, writing and delivery that depends on the Holy Spirit.",
+  "about": [
+   "The Preaching course equips pastors and church leaders to preach and teach God’s Word faithfully and effectively. It begins with the role of God’s Word in His Kingdom and moves through the principles of effective sermons, biblical preaching methods, sermon planning, sermon writing and delivery.",
+   "The course aims to help preachers let the text shape the message, plan their preaching intentionally, and deliver God’s Word with credibility, naturalness and dependence on the Holy Spirit."
+  ],
+  "goals": [
+   "Explain how God advances His Kingdom through His Word",
+   "Describe the purposes of God’s Word and the main types of sermons",
+   "Apply five principles of effective sermons",
+   "Distinguish faithful expository preaching from inappropriate methods",
+   "Plan sermons and message series from primary and secondary sources",
+   "Write a sermon using a clear process and three key questions",
+   "Deliver sermons with credibility, naturalness and personality"
+  ],
+  "sessions": [
+   "The Kingdom and the Word",
+   "The Power of the Word",
+   "Preaching Effective Sermons",
+   "Biblical Preaching",
+   "Sermon Preparation",
+   "Writing a Sermon or Bible Study",
+   "Sermon Delivery"
+  ]
  }
 ]
