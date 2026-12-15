@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /dl/
 
 Sitemap: https://www.p2pnetworks.org/sitemap.xml

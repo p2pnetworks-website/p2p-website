@@ -776,3 +776,17 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 .course-col li a{color:var(--teal);text-decoration:none;display:flex;justify-content:space-between;gap:8px}
 .course-col li a::after{content:"→";color:var(--orange-deep);font-weight:800}
 .course-col li a:hover{color:var(--orange-deep)}
+/* course downloads: password gate + unlocked list */
+.dl-gate{max-width:560px;margin:0 auto}
+.dl-gate h2{font:900 26px/1.2 var(--display);color:var(--teal);margin:0 0 10px}
+.dl-gate .form{margin-top:16px}
+.dl-gate .err{color:#b3261e;font-weight:700}
+.cr-have{margin-top:14px;font-weight:700}
+.dl-course{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.dl-course:first-child{border-top:0;padding-top:0}
+.dl-course img{width:120px;height:auto;border-radius:6px;border:1px solid var(--line)}
+.dl-course h2{font:900 22px/1.2 var(--display);margin:0 0 12px}
+.dl-course h2 a{color:var(--teal);text-decoration:none}
+@media (max-width:600px){.dl-course{grid-template-columns:72px 1fr;gap:14px}.dl-course img{width:72px}}
+.dl-h{font:800 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);margin:22px 0 12px}
+#downloads .dl-h:first-of-type,.dl-course h2+.dl-h{margin-top:4px}

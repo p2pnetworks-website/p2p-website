@@ -1,6 +1,6 @@
 """Add a course from its resource-suite files.
 python3 tools/ingest_course.py <uploads dir> <file prefix> <slug> "<Title>" <Theological|Principle>
-Copies the public PDFs + cover into courses/<slug>/ and adds the course to courses/courses.json
+Copies the PDFs into dl/<slug>/ (password protected), the cover into courses/<slug>/, and adds the course to courses/courses.json
 (purpose, objectives, sessions and subtitle are read from the Synopsis, Student Guide and Resource Suite)."""
 import sys, os, re, json, glob, shutil, subprocess
 from PIL import Image
@@ -14,12 +14,15 @@ def find(*keys, ext=".pdf"):
 src = {"synopsis": find("synopsis"), "student-guide": find("student_guide"), "coursebook": find("2027"),
        "discussion-guides": find("peer_discussion"), "assignments": find("assignments"), "suite": find("resource_suite")}
 txt = lambda f, a="": subprocess.run(["pdftotext"] + (a.split() if a else []) + [f, "-"], capture_output=True, text=True).stdout
-d = f"courses/{slug}"; os.makedirs(d, exist_ok=True)
+d = f"dl/{slug}"; os.makedirs(d, exist_ok=True)  # PDFs live under /dl/ (password protected)
 for k in ["synopsis", "student-guide", "coursebook", "discussion-guides", "assignments"]:
     shutil.copy(src[k], f"{d}/{slug}-{k}.pdf")
+os.makedirs(f"courses/{slug}", exist_ok=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_cover import make_cover
-make_cover(src["coursebook"], slug)  # cover = the coursebook's front page; see tools/make_cover.py
+make_cover(src["coursebook"], slug)
+from instructor_files import copy as copy_instructor
+copy_instructor(up, prefix, slug)  # teaching guide, slides, exam, answer key, resource suite -> dl/<slug>/  # cover = the coursebook's front page; see tools/make_cover.py
 syn = txt(src["synopsis"])
 def section(a, b):
     m = re.search(re.escape(a) + r"\s*(.*?)\s*" + re.escape(b), syn, re.S); return m.group(1) if m else ""

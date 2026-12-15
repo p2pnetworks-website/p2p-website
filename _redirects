@@ -31,3 +31,6 @@
 /i-want-to-start-a-school/*    /start-a-school.html  301
 /contact              /contact.html                  301
 /contact/*            /contact.html                  301
+
+# Course PDFs moved behind the downloads password (old public links -> protected copy)
+/courses/:slug/:file   /dl/:slug/:file   301
