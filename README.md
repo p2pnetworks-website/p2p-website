@@ -22,13 +22,21 @@ Pages: `courses.html` (library) and `course-<slug>.html` (one per course), all g
 To add or update a course from its resource-suite files (Synopsis, Student Guide, `_2027` coursebook, Peer Discussion Guides, Assignments, Resource Suite):
 
 1. `python3 tools/ingest_course.py <folder with the files> <file-name prefix> <slug> "<Title>" <Theological|Principle>`
-   copies the five public PDFs into `courses/<slug>/`, makes the cover, and reads the description, objectives,
+   copies the five student PDFs into `dl/<slug>/` (password protected, see below), makes the cover in `courses/<slug>/`, and reads the description, objectives,
    sessions and subtitle into `courses/courses.json`. Check and tidy the JSON entry (subtitle capitalization, a short card blurb).
    For a file refresh where the text hasn't changed, just copy the PDFs over and rerun the cover step.
-2. Covers: always `python3 tools/make_cover.py courses/<slug>/<slug>-coursebook.pdf <slug>`, which the ingest script runs. It renders page 1
+2. Covers: always `python3 tools/make_cover.py dl/<slug>/<slug>-coursebook.pdf <slug>`, which the ingest script runs. It renders page 1
    of the coursebook (the book's own cover, not the Resource Suite) at high resolution into `cover-640.webp` and `cover-1280.webp` (served with srcset, so phones get the sharp one)
    plus `cover.jpg`. Don't shrink covers to 640px JPEG; that made the cover text blurry.
-3. `python3 tools/build_courses.py` rebuilds the library and course pages, and links each published course in the list on approach.html.
-4. Only published courses appear (no "coming soon" placeholders). The instructor-materials request form appears only on course pages.
+3. `python3 tools/build_courses.py` rebuilds the library, the course pages, `downloads.html` (password page) and `dl/index.html` (the unlocked list), and links each published course in the list on approach.html.
+4. Only published courses appear (no "coming soon" placeholders). The request-access form appears only on course pages (it goes to Jason; a checked box flags instructor materials).
 5. Public downloads: Coursebook, Student Guide, Synopsis, Peer Discussion Guides, Assignments. Never publish the Master Teaching Guide,
    slides, exam, answer key or Resource Suite. Those are sent on request.
+
+### Password-protected downloads
+
+- Every course PDF lives under `/dl/`. The edge function `netlify/edge-functions/dl-guard.js` serves `/dl/*` only to browsers holding a valid unlock cookie; everyone else is sent to `/downloads.html`.
+- `/downloads.html` posts the password to `/api/unlock` (`netlify/edge-functions/unlock.js`), which sets a signed cookie for 30 days.
+- The password is the Netlify environment variable `DOWNLOAD_PASSWORD` (Site configuration > Environment variables). It is never in the code. To change it: edit the variable, then Deploys > Trigger deploy (one production deploy). Changing it signs everyone out.
+- If the variable is missing, nothing unlocks (fails closed).
+- Never link PDFs from public pages except through `/dl/`; never commit the password.
