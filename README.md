@@ -28,7 +28,7 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
 2. Covers: always `python3 tools/make_cover.py courses/<slug>/<slug>-coursebook.pdf <slug>`, which the ingest script runs. It renders page 1
    of the coursebook (the book's own cover, not the Resource Suite) at high resolution into `cover-640.webp` and `cover-1280.webp` (served with srcset, so phones get the sharp one)
    plus `cover.jpg`. Don't shrink covers to 640px JPEG; that made the cover text blurry.
-3. `python3 tools/build_courses.py` rebuilds the library and course pages.
+3. `python3 tools/build_courses.py` rebuilds the library and course pages, and links each published course in the list on approach.html.
 4. Only published courses appear (no "coming soon" placeholders). The instructor-materials request form appears only on course pages.
 5. Public downloads: Coursebook, Student Guide, Synopsis, Peer Discussion Guides, Assignments. Never publish the Master Teaching Guide,
    slides, exam, answer key or Resource Suite. Those are sent on request.

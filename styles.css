@@ -773,3 +773,6 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
   .page-hero:not(.hero-form) .wrap{order:1;padding-block:30px 40px}
   .page-hero:not(.hero-form) .wrap>*{max-width:none}
 }
+.course-col li a{color:var(--teal);text-decoration:none;display:flex;justify-content:space-between;gap:8px}
+.course-col li a::after{content:"→";color:var(--orange-deep);font-weight:800}
+.course-col li a:hover{color:var(--orange-deep)}
