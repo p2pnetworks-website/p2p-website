@@ -164,3 +164,12 @@ for c in COURSES:
         c["short"] + " A free P2P course with coursebook, student guide and discussion guides.",
         f"course-{s}.html", '<a href="courses.html">Course Library</a>', E(c["title"]), E(c["sub"]), body, bg="images/banners/uganda.jpg"))
 print("built", len(COURSES), "courses")
+
+# ---------- approach.html: link each published course in "The twelve courses" ----------
+import re as _re
+APPROACH_NAMES = {"Old Testament Survey": "Old Testament", "New Testament Survey": "New Testament", "Missions and Church Planting": "Missions"}
+_a = open("approach.html").read()
+for c in COURSES:
+    n = APPROACH_NAMES.get(c["title"], c["title"])
+    _a = _a.replace(f"<li>{n}</li>", f'<li><a href="course-{c["slug"]}.html">{n}</a></li>')
+open("approach.html", "w").write(_a)
