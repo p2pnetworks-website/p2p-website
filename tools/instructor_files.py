@@ -3,7 +3,7 @@ python3 tools/instructor_files.py <uploads dir> <file prefix> <slug>
 Picks the newest file of each kind when there are duplicates."""
 import sys, os, glob, shutil, re
 KINDS = [  # key, how to recognise it in the file name, extension
-    ("teaching-guide", r"(_mtg|teacher_guide)", ".pdf"),
+    ("teaching-guide", r"(_mtg|teacher_guide|teaching_guide)", ".pdf"),
     ("slides", r"(slides_8_per_page|slide_deck)", ".pdf"),
     ("slides", r"", ".pptx"),
     ("exam", r"_exam(?!_answer)", ".pdf"),

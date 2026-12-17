@@ -330,5 +330,36 @@
    "Writing a Sermon or Bible Study",
    "Sermon Delivery"
   ]
+ },
+ {
+  "slug": "applied-church-history",
+  "title": "Applied Church History",
+  "group": "Principle",
+  "sub": "Learning from the Story of God’s People",
+  "short": "The story of the church from its first believers to the modern missions movement, and the lessons it holds for leading a church today.",
+  "about": [
+   "The Applied Church History course equips pastors and church leaders to learn from the story of God’s people. It traces the church from its early community and persecution, through controversy, Constantine and the medieval church, to the Reformation, the Radical Reformation, later movements and the modern missions movement.",
+   "The course aims to help leaders apply the lessons of history to their own churches: recovering every-member ministry, guarding sound doctrine, resisting the dangers of power and keeping the church on mission."
+  ],
+  "goals": [
+   "Describe the life and practices of the early church",
+   "Explain why the early church was persecuted",
+   "Describe how the church responded to heresy",
+   "Evaluate the effects of Constantine on the church",
+   "Describe faithful responses to the fallen church",
+   "Explain the Reformation and the Radical Reformation",
+   "Describe the rise of movements, denominations and Protestant missions"
+  ],
+  "sessions": [
+   "Christian Community",
+   "Early Church Persecution",
+   "Heresy, Orthodoxy, and Canon",
+   "Constantine and the Fall of the Church",
+   "The Fallen Church and the Faithful",
+   "The Reformation",
+   "The Radical Reformation",
+   "Movements and Denominations",
+   "The History of Protestant Missions"
+  ]
  }
 ]
