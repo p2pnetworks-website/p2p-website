@@ -41,3 +41,24 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
 - The password is the Netlify environment variable `DOWNLOAD_PASSWORD` (Site configuration > Environment variables). It is never in the code. To change it: edit the variable, then Deploys > Trigger deploy (one production deploy). Changing it signs everyone out.
 - If the variable is missing, nothing unlocks (fails closed).
 - Never link PDFs from public pages except through `/dl/`; never commit the password.
+
+## Working notes (handoff for a new chat)
+
+How Tad works on this site:
+- Tad (VP of Engagement) gives the go-ahead. Every change goes on a branch with a pull request; Netlify builds a free Deploy Preview (team-protected: view while logged into Netlify). Merge to `main` only when Tad says "go live": each production deploy costs 15 Netlify credits, so batch changes.
+- Commit trailers and PR footers follow the session's attribution rules.
+- Check the live site after each merge and report in plain language; never paste raw technical detail.
+
+Where things are set:
+- `site.js` (top): Tithe.ly form/location and fund IDs (general, advent, mena, trips, translation), the Christmas match end date (`P2P_MATCH_ENDS`), Mailchimp audience URL and Sign Up Source field (`MMERGE7`), GA4 id.
+- Forms are Netlify Forms. `course-request` (every field required, includes phone) notifies jason@p2pnetworks.org, who approves requests and emails the downloads password and the link p2pnetworks.org/downloads.
+- Domain DNS is on Netlify (Google Workspace mail records live there too: MX, SPF, DKIM, DMARC). Do not touch mail records.
+- `map-data.js`: the countries map (MENA region shown as one area; no names of sensitive countries or people).
+- Page banners: `images/banners/` (photos chosen per page: groups, smiles, people in the material, a mix of Africa and Latin America; crop to about 1.9:1 so faces stay in frame). Home page photo wall: `images/grads/`, captions are country names only.
+- Link-preview image: `images/share.jpg` (Uganda cohort, 1200x630).
+- Social banners and the "all 12 courses" post are built in a Claude design canvas ("P2P LinkedIn banner"), not in this repo.
+
+Open items (as of Dec 17, 2026):
+- Our Story video (P2P whiteboard video, 2.5 min): Tad is setting up a P2P YouTube channel; embed with a click-to-play thumbnail and youtube-nocookie under the Our Story banner once he sends the link.
+- Ideas Tad asked about, not yet built: make "free" unmistakable on the Course Library (Free badge on cards, "Request free access" button, a line explaining why there is a form, a request -> approval -> password steps strip).
+- Spanish version: planned as /es/ pages with a language switch (one translation file per language, native-speaker review); not started.
