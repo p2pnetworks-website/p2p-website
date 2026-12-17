@@ -305,6 +305,9 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       });
       if (!msg && form.dataset.email && !emailOk(form.elements[form.dataset.email].value.trim()))
         msg = "Please enter a valid email address, like name@example.com.";
+      if (!msg && /(^|,)phone(,|$)/.test(form.dataset.required || "") && form.elements.phone.value.replace(/\D/g, "").length < 7) {
+        msg = "Please enter a phone number we can reach you at, including the country code."; form.elements.phone.focus();
+      }
       if (!msg && form.elements.sms && form.elements.sms.checked && (form.elements.phone.value.replace(/\D/g, "").length < 10)) {
         msg = "Add your mobile number to get texts, or uncheck the text box."; form.elements.phone.focus();
       }

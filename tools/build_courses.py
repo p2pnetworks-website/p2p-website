@@ -125,14 +125,14 @@ def request_block(course_title=""):
       <p class="cr-have">Already have the password? <a href="downloads.html">Unlock the downloads →</a></p>
     </div>
     <div class="form-card" data-form data-endpoint="email" data-source="Course materials request">
-      <form class="form" name="course-request" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="first_name,last_name,email,course" data-email="email"><input type="hidden" name="form-name" value="course-request">
+      <form class="form" name="course-request" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="first_name,last_name,email,phone,church,country,course,message" data-email="email"><input type="hidden" name="form-name" value="course-request">
         <input type="hidden" name="_subject" value="Course materials request from the website">
         <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
-        <div class="row2"><label class="field">First name<input name="first_name" autocomplete="given-name"></label><label class="field">Last name<input name="last_name" autocomplete="family-name"></label></div>
-        <label class="field">Email<input name="email" type="email" autocomplete="email"></label>
-        <div class="row2"><label class="field">Church or ministry <small>(optional)</small><input name="church" autocomplete="organization"></label><label class="field">Country <small>(optional)</small><input name="country" autocomplete="country-name"></label></div>
+        <div class="row2"><label class="field">First name<input name="first_name" autocomplete="given-name" required></label><label class="field">Last name<input name="last_name" autocomplete="family-name" required></label></div>
+        <div class="row2"><label class="field">Email<input name="email" type="email" autocomplete="email" required></label><label class="field">Phone (with country code)<input name="phone" type="tel" autocomplete="tel" placeholder="+1 479 555 0123" required></label></div>
+        <div class="row2"><label class="field">Church or ministry<input name="church" autocomplete="organization" required></label><label class="field">Country<input name="country" autocomplete="country-name" required></label></div>
         <label class="field">Course<select name="course">{opt}<option>Other / several courses</option></select></label>
-        <label class="field">Where and how will you teach it? <small>(optional)</small><textarea name="message" rows="3"></textarea></label>
+        <label class="field">Where and how will you teach it?<textarea name="message" rows="3" required></textarea></label>
         <label class="check"><input type="checkbox" name="updates" value="yes"><span>Send me P2P updates and prayer needs</span></label>
         <p class="err" role="alert" hidden></p>
         <button class="btn btn-orange" type="submit">Request access</button>
