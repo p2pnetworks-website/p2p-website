@@ -32,5 +32,9 @@
 /contact              /contact.html                  301
 /contact/*            /contact.html                  301
 
+# Short link used on social posts
+/courses              /courses.html                  301
+/downloads            /downloads.html                301
+
 # Course PDFs moved behind the downloads password (old public links -> protected copy)
 /courses/:slug/:file   /dl/:slug/:file   301

@@ -29,7 +29,7 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
    of the coursebook (the book's own cover, not the Resource Suite) at high resolution into `cover-640.webp` and `cover-1280.webp` (served with srcset, so phones get the sharp one)
    plus `cover.jpg`. Don't shrink covers to 640px JPEG; that made the cover text blurry.
 3. `python3 tools/build_courses.py` rebuilds the library, the course pages, `downloads.html` (password page) and `dl/index.html` (the unlocked list), and links each published course in the list on approach.html.
-4. Only published courses appear (no "coming soon" placeholders). The request-access form appears only on course pages (it goes to Jason; a checked box flags instructor materials).
+4. Only published courses appear (no "coming soon" placeholders). The request-access form appears only on course pages. It goes to Jason through Netlify Forms so he can follow up, and the person sees the downloads password right away (see below).
 5. Downloads (all behind the password, under `dl/<slug>/`): student files (Coursebook, Student Guide, Synopsis, Peer Discussion Guides, Assignments)
    and instructor files (Master Teaching Guide, slides PDF and PPTX, Exam, Answer Key, Resource Suite; copied by `tools/instructor_files.py`,
    which the ingest script runs). Nothing under `dl/` may ever be linked or served without the password check.
@@ -37,7 +37,29 @@ To add or update a course from its resource-suite files (Synopsis, Student Guide
 ### Password-protected downloads
 
 - Every course PDF lives under `/dl/`. The edge function `netlify/edge-functions/dl-guard.js` serves `/dl/*` only to browsers holding a valid unlock cookie; everyone else is sent to `/downloads.html`.
+- Instant access: after a course-request form reaches Netlify Forms, `site.js` posts the same answers to `/api/request-access` (`netlify/edge-functions/request-access.js`), which checks the required fields, sets the 30-day unlock cookie and returns the current password for the thank-you message. If that step fails, the person sees "we'll email you the password" and Jason follows up.
 - `/downloads.html` posts the password to `/api/unlock` (`netlify/edge-functions/unlock.js`, helpers in `netlify/lib/dl-auth.js`), which sets a signed cookie for 30 days.
 - The password is the Netlify environment variable `DOWNLOAD_PASSWORD` (Site configuration > Environment variables). It is never in the code. To change it: edit the variable, then Deploys > Trigger deploy (one production deploy). Changing it signs everyone out.
 - If the variable is missing, nothing unlocks (fails closed).
 - Never link PDFs from public pages except through `/dl/`; never commit the password.
+
+## Working notes (handoff for a new chat)
+
+How Tad works on this site:
+- Tad (VP of Engagement) gives the go-ahead. Every change goes on a branch with a pull request; Netlify builds a free Deploy Preview (team-protected: view while logged into Netlify). Merge to `main` only when Tad says "go live": each production deploy costs 15 Netlify credits, so batch changes.
+- Commit trailers and PR footers follow the session's attribution rules.
+- Check the live site after each merge and report in plain language; never paste raw technical detail.
+
+Where things are set:
+- `site.js` (top): Tithe.ly form/location and fund IDs (general, advent, mena, trips, translation), the Christmas match end date (`P2P_MATCH_ENDS`), Mailchimp audience URL and Sign Up Source field (`MMERGE7`), GA4 id.
+- Forms are Netlify Forms. `course-request` (every field required, includes phone) notifies jason@p2pnetworks.org so he can follow up. Since Dec 17, 2026 the person sees the downloads password as soon as the form is sent (before that, Jason emailed it).
+- Domain DNS is on Netlify (Google Workspace mail records live there too: MX, SPF, DKIM, DMARC). Do not touch mail records.
+- `map-data.js`: the countries map (MENA region shown as one area; no names of sensitive countries or people).
+- Page banners: `images/banners/` (photos chosen per page: groups, smiles, people in the material, a mix of Africa and Latin America; crop to about 1.9:1 so faces stay in frame). Home page photo wall: `images/grads/`, captions are country names only.
+- Link-preview image: `images/share.jpg` (Uganda cohort, 1200x630).
+- Social banners and the "all 12 courses" post are built in a Claude design canvas ("P2P LinkedIn banner"), not in this repo.
+
+Open items (as of Dec 17, 2026):
+- Our Story video (P2P whiteboard video, 2.5 min): Tad is setting up a P2P YouTube channel; embed with a click-to-play thumbnail and youtube-nocookie under the Our Story banner once he sends the link.
+- Ideas Tad asked about, not yet built: make "free" unmistakable on the Course Library (Free badge on cards, "Request free access" button, a line explaining why there is a form, a request -> approval -> password steps strip).
+- Spanish version: planned as /es/ pages with a language switch (one translation file per language, native-speaker review); not started.
