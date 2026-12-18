@@ -52,7 +52,7 @@ How Tad works on this site:
 
 Where things are set:
 - `site.js` (top): Tithe.ly form/location and fund IDs (general, advent, mena, trips, translation), the Christmas match end date (`P2P_MATCH_ENDS`), Mailchimp audience URL and Sign Up Source field (`MMERGE7`), GA4 id.
-- Forms are Netlify Forms. `course-request` (every field required, includes phone) notifies jason@p2pnetworks.org, who approves requests and emails the downloads password and the link p2pnetworks.org/downloads.
+- Forms are Netlify Forms. `course-request` (every field required, includes phone) notifies jason@p2pnetworks.org so he can follow up. Since Dec 17, 2026 the person sees the downloads password as soon as the form is sent (before that, Jason emailed it).
 - Domain DNS is on Netlify (Google Workspace mail records live there too: MX, SPF, DKIM, DMARC). Do not touch mail records.
 - `map-data.js`: the countries map (MENA region shown as one area; no names of sensitive countries or people).
 - Page banners: `images/banners/` (photos chosen per page: groups, smiles, people in the material, a mix of Africa and Latin America; crop to about 1.9:1 so faces stay in frame). Home page photo wall: `images/grads/`, captions are country names only.
