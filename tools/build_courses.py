@@ -78,7 +78,7 @@ for g, label in [("Theological", "Theological courses"), ("Principle", "Principl
 lib_body = f'''<div class="wrap">
   <div class="lib-intro">
     <p class="big">These are the courses P2P teaches pastors on the field, with more being added as they are updated. Each course is twelve teaching hours, usually taught as a two-day intensive, and course materials are freely given and may be copied for training pastors.</p>
-    <p>Each course comes with a complete teaching suite: a coursebook, a student guide, discussion guides, assignments, an exam and slides. Open any course to see what it covers and request access to its materials. Once your request is approved, we'll email you the password to the <a href="downloads.html">course downloads</a>.</p>
+    <p>Each course comes with a complete teaching suite: a coursebook, a student guide, discussion guides, assignments, an exam and slides. Open any course to see what it covers and request access to its materials. Fill in the short request form and you'll see the password to the <a href="downloads.html">course downloads</a> right away.</p>
   </div>
 {cards}
 </div>
@@ -120,12 +120,12 @@ def request_block(course_title=""):
     <div class="cr-copy">
       <div class="eyebrow">For pastors, instructors and training networks</div>
       <h2>Request access to the course materials</h2>
-      <p>Tell us a little about yourself and how you'll use the course. Once your request is approved, we'll email you the password to the course downloads. It unlocks everything for every course: the coursebook, student guide, discussion guides and assignments, plus the instructor materials:</p>
+      <p>Tell us a little about yourself and how you'll use the course. As soon as you send the form, you'll see the password to the course downloads. It unlocks everything for every course: the coursebook, student guide, discussion guides and assignments, plus the instructor materials:</p>
       <ul>{"".join(f"<li>{E(x)}</li>" for x in INSTRUCTOR)}</ul>
       <p class="cr-have">Already have the password? <a href="downloads.html">Unlock the downloads →</a></p>
     </div>
     <div class="form-card" data-form data-endpoint="email" data-source="Course materials request">
-      <form class="form" name="course-request" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="first_name,last_name,email,phone,church,country,course,message" data-email="email"><input type="hidden" name="form-name" value="course-request">
+      <form class="form" name="course-request" method="POST" data-reveal="true" data-netlify="true" netlify-honeypot="_honey" novalidate data-required="first_name,last_name,email,phone,church,country,course,message" data-email="email"><input type="hidden" name="form-name" value="course-request">
         <input type="hidden" name="_subject" value="Course materials request from the website">
         <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <div class="row2"><label class="field">First name<input name="first_name" autocomplete="given-name" required></label><label class="field">Last name<input name="last_name" autocomplete="family-name" required></label></div>
@@ -137,7 +137,7 @@ def request_block(course_title=""):
         <p class="err" role="alert" hidden></p>
         <button class="btn btn-orange" type="submit">Request access</button>
       </form>
-      <div class="thanks" hidden><h2>Thank you.</h2><p>We'll review your request and email you the password to the course downloads.</p></div>
+      <div class="thanks" hidden><h2>Thank you.</h2><div class="pw-reveal" hidden><p>Here is the password to the course downloads. Your downloads are already unlocked on this device for 30 days; keep the password to use on another device.</p><p class="pw-box"><code class="pw-value"></code><button class="btn btn-line-dark pw-copy" type="button">Copy</button></p><p class="pw-go"><a class="btn btn-orange" href="#downloads">Download this course</a> <a class="btn btn-line-dark" href="/dl/">All course downloads</a></p><p class="fine">We'll be in touch about how we can help you teach the course.</p></div><p class="pw-fallback">We received your request. We'll email you the password to the course downloads shortly.</p></div>
     </div>
   </div>
 </section>'''
@@ -165,7 +165,7 @@ for c in COURSES:
 </div>
 <div class="wrap" id="downloads">
   <h2>Course downloads</h2>
-  <p class="dl-note">Freely given for training pastors, and free to print and copy for your cohort. The downloads are password protected: <a href="#request">request access</a> and we'll email you the password, or <a href="downloads.html">enter the password</a> if you have it.</p>
+  <p class="dl-note">Freely given for training pastors, and free to print and copy for your cohort. The downloads are password protected: <a href="#request">request access</a> and you'll get the password right away, or <a href="downloads.html">enter the password</a> if you have it.</p>
   <h3 class="dl-h">Student materials</h3>
   <ul class="dl-list">{dl}</ul>
   <h3 class="dl-h">Instructor materials</h3>
@@ -193,18 +193,18 @@ open("approach.html", "w").write(_a)
 pw_body = '''<div class="wrap dl-gate">
   <div class="form-card">
     <h2>Enter the course downloads password</h2>
-    <p>Approved pastors and training networks receive the password by email. It unlocks the downloads for every course on this device for 30 days.</p>
+    <p>Request access on any course page and you'll see the password right away. It unlocks the downloads for every course on this device for 30 days.</p>
     <p class="err" id="pwErr" role="alert" hidden>That password didn't work. Please check it and try again.</p>
     <form class="form" method="POST" action="/api/unlock">
       <input type="hidden" name="next" id="pwNext" value="/dl/">
       <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn btn-orange" type="submit">Unlock downloads</button>
     </form>
-    <p class="dl-back">Don't have the password? Open any course in the <a href="courses.html">Course Library</a> and request access.</p>
+    <p class="dl-back">Don't have the password? Open any course in the <a href="courses.html">Course Library</a> and fill in the short request form.</p>
   </div>
 </div>
 <script>(function(){var q=new URLSearchParams(location.search);var n=q.get("next");if(n&&n.indexOf("/dl/")===0)document.getElementById("pwNext").value=n;if(q.get("error"))document.getElementById("pwErr").hidden=false;})();</script>'''
-open("downloads.html","w").write(page("Course Downloads | Pastor to Pastor", "Password-protected downloads of P2P course materials for approved pastors and training networks.", "downloads.html", '<a href="courses.html">Course Library</a>', "Course downloads", "For approved pastors, instructors and training networks.", pw_body))
+open("downloads.html","w").write(page("Course Downloads | Pastor to Pastor", "Password-protected downloads of P2P course materials for pastors and training networks.", "downloads.html", '<a href="courses.html">Course Library</a>', "Course downloads", "For pastors, instructors and training networks.", pw_body))
 
 rows = ""
 for c in COURSES:

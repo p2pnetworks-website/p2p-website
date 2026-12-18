@@ -326,6 +326,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         var head = wrap.querySelector(":scope > h2"); var sub = wrap.querySelector(":scope > .sub");
         if (head) head.hidden = true; if (sub) sub.hidden = true;
         thanks.hidden = false;
+        if (form.dataset.reveal) thanks.scrollIntoView({ behavior: "smooth", block: "center" });
         p2pTrack(wrap.hasAttribute("data-mailchimp") ? "sign_up" : "form_submit", { page: location.pathname });
       };
       if (!P2P_LIVE) { done(); return; }
@@ -337,6 +338,28 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       if (wrap.dataset.endpoint === "email") {
         jobs.push(toEmail(v, form.elements._subject && form.elements._subject.value, form));
         if (v.updates && P2P_MAILCHIMP_URL) jobs.push(toMailchimp(v, wrap.dataset.source).catch(function () {}));
+      }
+      /* Course requests: after the request reaches Netlify Forms (and Jason), show the downloads password and unlock this device. */
+      if (form.dataset.reveal) {
+        jobs = [jobs[0].then(function () {
+          var p = new URLSearchParams();
+          Object.keys(v).forEach(function (k) { p.append(k, v[k]); });
+          return fetch("/api/request-access", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: p.toString(), credentials: "same-origin" })
+            .then(function (r) { return r.json(); })
+            .then(function (r) {
+              if (!r || !r.ok || !r.password) return;
+              var box = thanks.querySelector(".pw-reveal");
+              box.querySelector(".pw-value").textContent = r.password;
+              box.hidden = false;
+              thanks.querySelector(".pw-fallback").hidden = true;
+              box.querySelector(".pw-copy").addEventListener("click", function () {
+                var b = this;
+                (navigator.clipboard ? navigator.clipboard.writeText(r.password) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () {});
+              });
+              p2pTrack("course_access_granted", { course: v.course || "" });
+            })
+            .catch(function () { /* the request still went through; Jason follows up by email */ });
+        })].concat(jobs.slice(1));
       }
       Promise.all(jobs).then(done).catch(function () {
         btn.disabled = false; btn.textContent = label;

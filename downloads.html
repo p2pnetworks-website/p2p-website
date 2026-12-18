@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Course Downloads | Pastor to Pastor</title>
-<meta name="description" content="Password-protected downloads of P2P course materials for approved pastors and training networks.">
+<meta name="description" content="Password-protected downloads of P2P course materials for pastors and training networks.">
 <link rel="canonical" href="https://www.p2pnetworks.org/downloads.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Pastor to Pastor Training Networks">
-<meta property="og:title" content="Course Downloads | Pastor to Pastor"><meta property="og:description" content="Password-protected downloads of P2P course materials for approved pastors and training networks.">
+<meta property="og:title" content="Course Downloads | Pastor to Pastor"><meta property="og:description" content="Password-protected downloads of P2P course materials for pastors and training networks.">
 <meta property="og:url" content="https://www.p2pnetworks.org/downloads.html"><meta property="og:image" content="https://www.p2pnetworks.org/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A cohort of pastors in Uganda holding their P2P course books">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -33,21 +33,21 @@
     <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="courses.html">Course Library</a></div>
     <h1>Course downloads</h1>
     <svg class="swash" viewBox="0 0 220 14" aria-hidden="true"><path d="M3 10 C 60 2, 150 2, 217 8" stroke="#e8701a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-    <p class="lede">For approved pastors, instructors and training networks.</p>
+    <p class="lede">For pastors, instructors and training networks.</p>
   </div>
 </section>
 <main id="main" class="content course-page">
 <div class="wrap dl-gate">
   <div class="form-card">
     <h2>Enter the course downloads password</h2>
-    <p>Approved pastors and training networks receive the password by email. It unlocks the downloads for every course on this device for 30 days.</p>
+    <p>Request access on any course page and you'll see the password right away. It unlocks the downloads for every course on this device for 30 days.</p>
     <p class="err" id="pwErr" role="alert" hidden>That password didn't work. Please check it and try again.</p>
     <form class="form" method="POST" action="/api/unlock">
       <input type="hidden" name="next" id="pwNext" value="/dl/">
       <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn btn-orange" type="submit">Unlock downloads</button>
     </form>
-    <p class="dl-back">Don't have the password? Open any course in the <a href="courses.html">Course Library</a> and request access.</p>
+    <p class="dl-back">Don't have the password? Open any course in the <a href="courses.html">Course Library</a> and fill in the short request form.</p>
   </div>
 </div>
 <script>(function(){var q=new URLSearchParams(location.search);var n=q.get("next");if(n&&n.indexOf("/dl/")===0)document.getElementById("pwNext").value=n;if(q.get("error"))document.getElementById("pwErr").hidden=false;})();</script>

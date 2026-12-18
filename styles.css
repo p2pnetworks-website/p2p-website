@@ -14,6 +14,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--orange-deep)}
@@ -790,3 +791,8 @@ a.course-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba
 @media (max-width:600px){.dl-course{grid-template-columns:72px 1fr;gap:14px}.dl-course img{width:72px}}
 .dl-h{font:800 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);margin:22px 0 12px}
 #downloads .dl-h:first-of-type,.dl-course h2+.dl-h{margin-top:4px}
+
+/* course request: password shown after the form is sent */
+.pw-box{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px auto 18px!important}
+.pw-value{font-size:22px;font-weight:700;letter-spacing:.04em;background:var(--orange-wash);border:2px dashed var(--orange);border-radius:10px;padding:10px 18px;color:var(--ink);user-select:all}
+.pw-go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}

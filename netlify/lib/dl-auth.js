@@ -37,3 +37,6 @@ export function passwordOk(given) {
   const s = secret();
   return !!s && same(String(given || "").trim(), s);
 }
+export function currentPassword() {
+  return secret();
+}
