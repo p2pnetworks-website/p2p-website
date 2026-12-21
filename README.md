@@ -59,7 +59,9 @@ Where things are set:
 - Link-preview image: `images/share.jpg` (Uganda cohort, 1200x630).
 - Social banners and the "all 12 courses" post are built in a Claude design canvas ("P2P LinkedIn banner"), not in this repo.
 
+- Social links (Facebook, Instagram, LinkedIn, YouTube): footer icons on every page, the "Follow along" strip on `index.html`, and `sameAs` in the `index.html` organization data. The course pages copy their footer from `values.html`; after changing it there, run `python3 tools/build_courses.py`.
+
 Open items (as of Dec 17, 2026):
-- Our Story video (P2P whiteboard video, 2.5 min): Tad is setting up a P2P YouTube channel; embed with a click-to-play thumbnail and youtube-nocookie under the Our Story banner once he sends the link.
+- Our Story video (P2P whiteboard video, 2.5 min): the P2P YouTube channel is live (youtube.com/@P2PNetworks). Once the video link is sent, embed it with a click-to-play thumbnail and youtube-nocookie under the Our Story banner. The homepage "Follow along" card links to the channel and can feature a video the same way.
 - Ideas Tad asked about, not yet built: make "free" unmistakable on the Course Library (Free badge on cards, "Request free access" button, a line explaining why there is a form, a request -> approval -> password steps strip).
 - Spanish version: planned as /es/ pages with a language switch (one translation file per language, native-speaker review); not started.
