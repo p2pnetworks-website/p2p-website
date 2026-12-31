@@ -1,12 +1,11 @@
 /* ================= SITE SETTINGS: edit these ================= */
-/* General giving link (Tithe.ly). Used by every "Give" button outside the Christmas campaign. */
+/* General giving link (Tithe.ly). Used by every "Give" button. */
 var P2P_GIVE_URL = "https://give.tithe.ly/?formId=62d46fc9-6864-11ee-90fc-1260ab546d11&locationId=87f72361-3151-468e-bdd4-c25bbc86a2bc&fundId=8c6e1f40-35fa-4193-9dde-ef34cabafb3c";
 /* Designated Tithe.ly funds. A link to donate.html?fund=<key>#give opens the giving form with that fund selected. */
 var P2P_FUNDS = {
   mena: { id: "2d88882a-c125-4815-a34c-1c904f01ba4d", label: "Middle East & North Africa" },
   translation: { id: "41b4c91b-5496-4493-85d0-93e6826ce6db", label: "Course Translation" },
-  trips: { id: "d94e35b4-96be-42c8-9416-c03971ed3bd8", label: "Teaching Trips" },
-  advent: { id: "4c8f4551-317c-44b3-9b73-c972ee5bced5", label: "Shepherd\u2019s Gift (Christmas match)" }
+  trips: { id: "d94e35b4-96be-42c8-9416-c03971ed3bd8", label: "Teaching Trips" }
 };
 /* amount is in dollars; Tithe.ly takes cents (amount=2500 is $25.00) */
 function p2pGiveUrl(key, amount) {
@@ -20,10 +19,6 @@ function p2pGiveLink(key, amount) {
   var q = []; if (P2P_FUNDS[key]) q.push("fund=" + key); if (amount > 0) q.push("amount=" + amount);
   return "donate.html" + (q.length ? "?" + q.join("&") : "") + "#give";
 }
-/* Christmas / Shepherd's Gift giving link. Used by match buttons until the match ends. Leave "" to use the general link. */
-var P2P_CHRISTMAS_GIVE_URL = "";
-/* Christmas match: banner and match buttons switch off after this date. */
-var P2P_MATCH_ENDS = new Date("2026-12-31T23:59:59-06:00");
 /* Partner and instructor forms email here (via FormSubmit; the first submission sends a one-time confirm email to this address). */
 var P2P_FORM_EMAIL = "tad@p2pnetworks.org";
 /* Mailchimp: paste the form action URL from Audience > Signup forms > Embedded form,
@@ -58,24 +53,8 @@ function p2pTrack(name, params) { if (window.gtag) window.gtag("event", name, pa
     if (a && /donate\.html|#give|tithe\.ly/.test(a.getAttribute("href") || "")) p2pTrack("give_click", { link_text: (a.textContent || "").trim().slice(0, 60), page: location.pathname });
   }, true);
 })();
-var P2P_MATCH_ON = new Date() <= P2P_MATCH_ENDS;
-/* after the match ends: hide every [data-match-only] element and the "→ $50 with the match" amounts, show [data-after-match] */
-if (!P2P_MATCH_ON) document.documentElement.classList.add("match-over");
-function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTMAS_GIVE_URL) ? P2P_CHRISTMAS_GIVE_URL : P2P_GIVE_URL; }
 
 (function () {
-  /* ---------- Shepherd's Gift match banner (all pages) ---------- */
-  var hdr = document.getElementById("siteHeader");
-  if (hdr && new Date() <= P2P_MATCH_ENDS && !document.querySelector(".match-bar")) {
-    var bar = document.createElement("div");
-    bar.className = "match-bar";
-    bar.innerHTML = '<div class="wrap"><span class="lbl">The Shepherd\u2019s Gift</span><span>Every Christmas gift is doubled by a $50,000 match.</span><a href="donate.html?fund=advent&amount=25#give">Double your gift \u2192</a></div>';
-    hdr.parentNode.insertBefore(bar, hdr);
-  }
-  /* during the match, the gift-level buttons on the Give page (which show the doubled amounts) go to the Christmas fund */
-  if (P2P_MATCH_ON) [].forEach.call(document.querySelectorAll(".level-btn"), function (a) {
-    a.setAttribute("href", a.getAttribute("href").replace("donate.html?", "donate.html?fund=advent&"));
-  });
   /* Give buttons in the header and footer open the Ways to Give page; "give online" links use P2P_GIVE_URL */
   /* Every giving link goes to the general Tithe.ly form; givers pick the fund there.
      On the live site the form is embedded on the Give page (donate.html#give), so givers stay on p2pnetworks.org.
@@ -134,7 +113,7 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
   var chipsEl = document.getElementById("storyChips");
   if (chipsEl) {
     var WP = "/wp-content/uploads/";
-    var DONATE = P2P_LIVE ? "donate.html#give" : p2pChristmasUrl();
+    var DONATE = P2P_LIVE ? "donate.html#give" : P2P_GIVE_URL;
     var stories = [
       { id: "haiti", name: "Bazner", place: "Haiti", source: "Spring 2026 report", img: "images/haiti-graduates.jpg",
         head: "Five church planters from one class",
@@ -168,13 +147,13 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         bridge: "Coordinators like Bernardo and Mildred turn one program into a movement. Your gift fuels the next sixteen." }
     ];
     var gifts = [
-      { id: "g25", amt: "$25", dbl: "$50", label: "Training resources for a pastor",
+      { id: "g25", amt: "$25", label: "Training resources for a pastor",
         what: "Helps provide training resources for a pastor: the manuals and books that let them learn, then teach others." },
-      { id: "g100", amt: "$100", dbl: "$200", label: "A national coordinator for a month",
+      { id: "g200", amt: "$200", label: "A national coordinator for a month",
         what: "Supports a national coordinator for one month, the local leader who gathers pastors and launches new cohorts." },
-      { id: "g500", amt: "$500", dbl: "$1,000", label: "Help 21 pastors attend training",
+      { id: "g500", amt: "$500", label: "Help 21 pastors attend training",
         what: "Helps cover travel, meals and lodging for 21 pastors at a training event." },
-      { id: "g1200", amt: "$1,200", dbl: "$2,400", label: "A coordinator for a full year",
+      { id: "g2400", amt: "$2,400", label: "A coordinator for a full year",
         what: "Provides a full year of support for a national coordinator." }
     ];
     var state = { story: "haiti", gift: "g500" };
@@ -192,7 +171,6 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
       var b = document.createElement("button");
       b.type = "button"; b.className = "gift"; b.dataset.id = g.id;
       var amt = document.createElement("b"); amt.textContent = g.amt;
-      if (P2P_MATCH_ON) { var dbl = document.createElement("span"); dbl.className = "dbl"; dbl.textContent = "\u2192 " + g.dbl + " with the match"; amt.appendChild(dbl); }
       var lab = document.createElement("span"); lab.textContent = g.label;
       b.appendChild(amt); b.appendChild(lab);
       b.addEventListener("click", function () { state.gift = g.id; render(); });
@@ -216,12 +194,12 @@ function p2pChristmasUrl() { return (new Date() <= P2P_MATCH_ENDS && P2P_CHRISTM
         var c = document.createElement("cite"); c.textContent = s.by; q.appendChild(c);
         q.hidden = false;
       } else { q.hidden = true; }
-      document.getElementById("impactAmt").textContent = P2P_MATCH_ON ? "Your " + g.amt + " becomes " + g.dbl : "Your " + g.amt + " gift";
+      document.getElementById("impactAmt").textContent = "Your " + g.amt + " gift";
       document.getElementById("impactWhat").textContent = g.what;
       document.getElementById("impactBridge").textContent = s.bridge;
       var btn = document.getElementById("impactBtn");
       btn.textContent = "Give " + g.amt;
-      btn.href = p2pGiveLink(P2P_MATCH_ON ? "advent" : null, +g.amt.replace(/[^\d]/g, ""));
+      btn.href = p2pGiveLink(null, +g.amt.replace(/[^\d]/g, ""));
       if (!P2P_LIVE) { btn.target = "_blank"; btn.rel = "noopener"; }
       try { localStorage.setItem("p2pJourney2", JSON.stringify(state)); } catch (e) {}
     }
