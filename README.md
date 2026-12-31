@@ -51,7 +51,7 @@ How Tad works on this site:
 - Check the live site after each merge and report in plain language; never paste raw technical detail.
 
 Where things are set:
-- `site.js` (top): Tithe.ly form/location and fund IDs (general, advent, mena, trips, translation), the Christmas match end date (`P2P_MATCH_ENDS`), Mailchimp audience URL and Sign Up Source field (`MMERGE7`), GA4 id.
+- `site.js` (top): Tithe.ly form/location and fund IDs (general, mena, trips, translation), Mailchimp audience URL and Sign Up Source field (`MMERGE7`), GA4 id.
 - Forms are Netlify Forms. `course-request` (every field required, includes phone) notifies jason@p2pnetworks.org so he can follow up. Since Dec 17, 2026 the person sees the downloads password as soon as the form is sent (before that, Jason emailed it).
 - Domain DNS is on Netlify (Google Workspace mail records live there too: MX, SPF, DKIM, DMARC). Do not touch mail records.
 - `map-data.js`: the countries map (MENA region shown as one area; no names of sensitive countries or people).
@@ -60,6 +60,8 @@ Where things are set:
 - Social banners and the "all 12 courses" post are built in a Claude design canvas ("P2P LinkedIn banner"), not in this repo.
 
 - Social links (Facebook, Instagram, LinkedIn, YouTube): footer icons on every page, the "Follow along" strip on `index.html`, and `sameAs` in the `index.html` organization data. The course pages copy their footer from `values.html`; after changing it there, run `python3 tools/build_courses.py`.
+
+Christmas match (The Shepherd's Gift) ended Dec 31, 2026 and was removed from the site: banner, Give page block, doubled amounts, `advent` fund and the Advent devotional sign-up checkbox. Old `donate.html?fund=advent` links open the giving form on the general fund. To bring it back next year, look at this commit in the git history.
 
 Open items (as of Dec 17, 2026):
 - Our Story video (P2P whiteboard video, 2.5 min): the P2P YouTube channel is live (youtube.com/@P2PNetworks). Once the video link is sent, embed it with a click-to-play thumbnail and youtube-nocookie under the Our Story banner. The homepage "Follow along" card links to the channel and can feature a video the same way.
