@@ -61,7 +61,7 @@ Where things are set:
 
 - Social links (Facebook, Instagram, LinkedIn, YouTube): footer icons on every page, the "Follow along" strip on `index.html`, and `sameAs` in the `index.html` organization data. The course pages copy their footer from `values.html`; after changing it there, run `python3 tools/build_courses.py`.
 
-Christmas match (The Shepherd's Gift) ended Dec 31, 2026 and was removed from the site: banner, Give page block, doubled amounts, `advent` fund and the Advent devotional sign-up checkbox. Old `donate.html?fund=advent` links open the giving form on the general fund. To bring it back next year, look at this commit in the git history. The gift levels (homepage step 2, Give page, FAQ) now show the former matched amounts: $50, $200, $1,000, $2,400. Keep those three places in step.
+Christmas match (The Shepherd's Gift) ended Dec 31, 2026 and was removed from the site: banner, Give page block, doubled amounts, `advent` fund and the Advent devotional sign-up checkbox. Old `donate.html?fund=advent` links open the giving form on the general fund. To bring it back next year, look at this commit in the git history. The gift levels (homepage step 2, Give page, FAQ) are $25, $200, $500, $2,400 (coordinator support is $200 a month). Keep those three places in step.
 
 Open items (as of Dec 17, 2026):
 - Our Story video (P2P whiteboard video, 2.5 min): the P2P YouTube channel is live (youtube.com/@P2PNetworks). Once the video link is sent, embed it with a click-to-play thumbnail and youtube-nocookie under the Our Story banner. The homepage "Follow along" card links to the channel and can feature a video the same way.

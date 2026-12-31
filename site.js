@@ -147,16 +147,16 @@ function p2pTrack(name, params) { if (window.gtag) window.gtag("event", name, pa
         bridge: "Coordinators like Bernardo and Mildred turn one program into a movement. Your gift fuels the next sixteen." }
     ];
     var gifts = [
-      { id: "g50", amt: "$50", label: "Training resources for a pastor",
+      { id: "g25", amt: "$25", label: "Training resources for a pastor",
         what: "Helps provide training resources for a pastor: the manuals and books that let them learn, then teach others." },
       { id: "g200", amt: "$200", label: "A national coordinator for a month",
         what: "Supports a national coordinator for one month, the local leader who gathers pastors and launches new cohorts." },
-      { id: "g1000", amt: "$1,000", label: "Help 21 pastors attend training",
+      { id: "g500", amt: "$500", label: "Help 21 pastors attend training",
         what: "Helps cover travel, meals and lodging for 21 pastors at a training event." },
       { id: "g2400", amt: "$2,400", label: "A coordinator for a full year",
         what: "Provides a full year of support for a national coordinator." }
     ];
-    var state = { story: "haiti", gift: "g1000" };
+    var state = { story: "haiti", gift: "g500" };
     try { var saved = JSON.parse(localStorage.getItem("p2pJourney2") || "null"); if (saved) state = saved; } catch (e) {}
 
     var giftEl = document.getElementById("giftList");
